@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sandroid editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d9bf94'/%3E%3Cpath d='M16 16a3 3 0 0 1 6 0 6 6 0 0 1-12 0 9 9 0 0 1 18 0' fill='none' stroke='%237d6138' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Sand editor</h1>
+  <button id="new">New</button>
+  <button id="open">Import</button>
+  <button id="save" title="Save a file that you can open and edit again">Save design</button>
+  <span class="space"></span>
+  <button id="simulate" class="primary">▶ Simulate</button>
+  <button id="export" class="primary">Download .thr</button>
+  <input type="file" id="file" accept=".svg,.thr,.json,image/*" multiple hidden>
+</header>
+
+<main>
+  <nav id="tools" aria-label="Tools">
+    <button data-tool="select" title="Select and move (V)">Select</button>
+    <button data-tool="draw" title="Draw freehand (B)">Draw</button>
+    <button data-tool="line" title="Straight lines, click by click (L)">Lines</button>
+    <h2>Shapes</h2>
+    <div id="shapes"></div>
+  </nav>
+
+  <div id="stage">
+    <div id="board">
+      <canvas id="canvas" aria-label="Your design on the sand table"></canvas>
+      <canvas id="play" aria-label="Simulation" hidden></canvas>
+    </div>
+    <p id="hint" role="status"></p>
+    <div id="player" hidden>
+      <button id="pause">Pause</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Position in the drawing">
+      <label>Playback <select id="rate"></select></label>
+      <label>Table speed <select id="speed"></select></label>
+      <label class="check"><input type="checkbox" id="arms"> Show arms</label>
+      <button id="close-player">Back to editing</button>
+    </div>
+  </div>
+
+  <aside>
+    <div class="row">
+      <button id="undo" title="Undo (Ctrl/⌘ Z)">Undo</button>
+      <button id="redo" title="Redo (Ctrl/⌘ Shift Z)">Redo</button>
+    </div>
+    <section id="props" hidden>
+      <h2 id="prop-title"></h2>
+      <div id="shape-params"></div>
+      <label>Copies around the centre <output id="copies-value"></output>
+        <input type="range" id="copies" min="1" max="24" step="1">
+      </label>
+      <label class="check"><input type="checkbox" id="mirror"> Mirror</label>
+      <div class="row">
+        <button id="center">Centre</button>
+        <button id="fit">Fill table</button>
+      </div>
+      <div class="row">
+        <button id="duplicate">Duplicate</button>
+        <button id="delete">Delete</button>
+      </div>
+    </section>
+    <section>
+      <h2>Drawing order</h2>
+      <ol id="layers"></ol>
+      <button id="shortest" title="Change the order so the connecting lines get shorter">Shorten connections</button>
+      <label class="check"><input type="checkbox" id="links" checked> Show connecting lines</label>
+    </section>
+    <p id="stats"></p>
+  </aside>
+</main>
+
+<dialog id="trace">
+  <form method="dialog">
+    <h2>Trace picture</h2>
+    <canvas id="trace-preview" aria-label="Lines found in the picture"></canvas>
+    <label>Style
+      <select id="trace-single">
+        <option value="">Outlines (photos, filled shapes, logos)</option>
+        <option value="1">Single lines (pen sketches)</option>
+      </select>
+    </label>
+    <label>Darkness limit <input type="range" id="trace-threshold" min="1" max="254"></label>
+    <label>Remove small bits <input type="range" id="trace-min" min="2" max="80"></label>
+    <label class="check"><input type="checkbox" id="trace-invert"> Trace the light parts instead</label>
+    <p id="trace-info"></p>
+    <div class="row"><button value="cancel">Cancel</button><button value="add" class="primary" id="trace-add">Add to design</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1280" width="1640" height="1280" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Sandroid wiring diagram">
+<rect width="1640" height="1280" fill="#fff"/>
+<text x="40" y="52" font-size="32" font-weight="700" fill="#222">Sandroid wiring</text>
+<g transform="translate(0 40)">
+<path d="M200 420 L235 420 L235 350 L270 350" fill="none" stroke="#fff" stroke-width="14"/><path d="M200 420 L235 420 L235 350 L270 350" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M310 300 L310 90 L1120 90" fill="none" stroke="#fff" stroke-width="14"/><path d="M310 300 L310 90 L1120 90" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M390 350 L640 350" fill="none" stroke="#fff" stroke-width="14"/><path d="M390 350 L640 350" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M430 480 L430 130 L1120 130" fill="none" stroke="#fff" stroke-width="14"/><path d="M430 480 L430 130 L1120 130" fill="none" stroke="#222222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M290 400 L290 940 L1120 940" fill="none" stroke="#fff" stroke-width="14"/><path d="M290 400 L290 940 L1120 940" fill="none" stroke="#d62828" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M400 580 L400 900 L1120 900" fill="none" stroke="#fff" stroke-width="14"/><path d="M400 580 L400 900 L1120 900" fill="none" stroke="#222222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450 530 L640 530" fill="none" stroke="#fff" stroke-width="14"/><path d="M450 530 L640 530" fill="none" stroke="#222222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M200 460 L235 460 L235 530 L330 530" fill="none" stroke="#fff" stroke-width="14"/><path d="M200 460 L235 460 L235 530 L330 530" fill="none" stroke="#222222" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 200 L1120 200" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 200 L1120 200" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 240 L1120 240" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 240 L1120 240" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 280 L1120 280" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 280 L1120 280" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 320 L1120 320" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 320 L1120 320" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 700 L1120 700" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 700 L1120 700" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 740 L1120 740" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 740 L1120 740" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 780 L1120 780" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 780 L1120 780" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 820 L1120 820" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 820 L1120 820" fill="none" stroke="#1c6dd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 470 L1120 470" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 470 L1120 470" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 625 L1120 625" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 625 L1120 625" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 400 L1120 400" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 400 L1120 400" fill="none" stroke="#e67700" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M900 435 L1120 435" fill="none" stroke="#fff" stroke-width="12"/><path d="M900 435 L1120 435" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1000 435 L1000 590 L1120 590" fill="none" stroke="#fff" stroke-width="12"/><path d="M1000 435 L1000 590 L1120 590" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1050 400 L1050 555 L1120 555" fill="none" stroke="#fff" stroke-width="12"/><path d="M1050 400 L1050 555 L1120 555" fill="none" stroke="#e67700" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1000" cy="435" r="6" fill="#222222"/>
+<circle cx="1050" cy="400" r="6" fill="#e67700"/>
+<path d="M365 400 L365 434" fill="none" stroke="#fff" stroke-width="11"/><path d="M365 400 L365 434" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M365 446 L365 480" fill="none" stroke="#fff" stroke-width="11"/><path d="M365 446 L365 480" fill="none" stroke="#222222" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M347 434H383M347 446H383" stroke="#222" stroke-width="4"/>
+<text x="340" y="430" font-size="18" text-anchor="middle" font-weight="700" fill="#222">+</text>
+<rect x="40" y="380" width="160" height="120" rx="12" fill="#eef1f4" stroke="#556" stroke-width="2.5"/>
+<text x="108" y="422" font-size="19" text-anchor="middle" font-weight="700" fill="#222">Barrel jack</text>
+<text x="108" y="445" font-size="14" text-anchor="middle" font-weight="400" fill="#555">5.5 × 2.1 mm</text>
+<text x="108" y="465" font-size="14" text-anchor="middle" font-weight="600" fill="#d62828">5 V only,</text>
+<text x="108" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#555">2 A or more</text>
+<circle cx="200" cy="420" r="7" fill="#fff"/>
+<circle cx="200" cy="420" r="6" fill="#fff" stroke="#d62828" stroke-width="3"/>
+<text x="214" y="426" font-size="17" text-anchor="start" font-weight="600" fill="#222"></text>
+<circle cx="200" cy="460" r="7" fill="#fff"/>
+<circle cx="200" cy="460" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="214" y="466" font-size="17" text-anchor="start" font-weight="600" fill="#222"></text>
+<text x="188" y="414" font-size="17" text-anchor="end" font-weight="700" fill="#222">+</text>
+<text x="188" y="482" font-size="17" text-anchor="end" font-weight="700" fill="#222">−</text>
+<rect x="270" y="300" width="120" height="100" rx="12" fill="#fde8e8" stroke="#d62828" stroke-width="2.5"/>
+<text x="330" y="344" font-size="21" text-anchor="middle" font-weight="700" fill="#d62828">5 V  +</text>
+<text x="330" y="368" font-size="14" text-anchor="middle" font-weight="400" fill="#222">5-way</text>
+<text x="330" y="385" font-size="14" text-anchor="middle" font-weight="400" fill="#222">connector</text>
+<rect x="330" y="480" width="120" height="100" rx="12" fill="#ececec" stroke="#222222" stroke-width="2.5"/>
+<text x="390" y="524" font-size="21" text-anchor="middle" font-weight="700" fill="#222">GND  −</text>
+<text x="390" y="548" font-size="14" text-anchor="middle" font-weight="400" fill="#222">5-way</text>
+<text x="390" y="565" font-size="14" text-anchor="middle" font-weight="400" fill="#222">connector</text>
+<text x="470" y="432" font-size="15" text-anchor="start" font-weight="600" fill="#222">Optional capacitor</text>
+<text x="470" y="452" font-size="14" text-anchor="start" font-weight="400" fill="#555">470 µF, 10 V or more</text>
+<text x="470" y="470" font-size="14" text-anchor="start" font-weight="400" fill="#555">stripe to −</text>
+<rect x="640" y="170" width="260" height="680" rx="12" fill="#e7f0fb" stroke="#1c4f8a" stroke-width="2.5"/>
+<text x="735" y="225" font-size="30" text-anchor="middle" font-weight="700" fill="#222">ESP32</text>
+<text x="735" y="250" font-size="15" text-anchor="middle" font-weight="400" fill="#555">development board</text>
+<circle cx="640" cy="350" r="7" fill="#fff"/>
+<circle cx="640" cy="350" r="6" fill="#fff" stroke="#d62828" stroke-width="3"/>
+<text x="654" y="356" font-size="17" text-anchor="start" font-weight="600" fill="#222">5V / VIN</text>
+<circle cx="640" cy="530" r="7" fill="#fff"/>
+<circle cx="640" cy="530" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="654" y="536" font-size="17" text-anchor="start" font-weight="600" fill="#222">GND</text>
+<circle cx="900" cy="200" r="7" fill="#fff"/>
+<circle cx="900" cy="200" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="206" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 32</text>
+<circle cx="900" cy="240" r="7" fill="#fff"/>
+<circle cx="900" cy="240" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="246" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 33</text>
+<circle cx="900" cy="280" r="7" fill="#fff"/>
+<circle cx="900" cy="280" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="286" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 25</text>
+<circle cx="900" cy="320" r="7" fill="#fff"/>
+<circle cx="900" cy="320" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="326" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 26</text>
+<circle cx="900" cy="700" r="7" fill="#fff"/>
+<circle cx="900" cy="700" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="706" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 19</text>
+<circle cx="900" cy="740" r="7" fill="#fff"/>
+<circle cx="900" cy="740" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="746" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 18</text>
+<circle cx="900" cy="780" r="7" fill="#fff"/>
+<circle cx="900" cy="780" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="786" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 5</text>
+<circle cx="900" cy="820" r="7" fill="#fff"/>
+<circle cx="900" cy="820" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="886" y="826" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 17</text>
+<circle cx="900" cy="400" r="7" fill="#fff"/>
+<circle cx="900" cy="400" r="6" fill="#fff" stroke="#e67700" stroke-width="3"/>
+<text x="886" y="406" font-size="17" text-anchor="end" font-weight="600" fill="#222">3V3</text>
+<circle cx="900" cy="435" r="7" fill="#fff"/>
+<circle cx="900" cy="435" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="886" y="441" font-size="17" text-anchor="end" font-weight="600" fill="#222">GND</text>
+<circle cx="900" cy="470" r="7" fill="#fff"/>
+<circle cx="900" cy="470" r="6" fill="#fff" stroke="#2b8a3e" stroke-width="3"/>
+<text x="886" y="476" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 34</text>
+<circle cx="900" cy="625" r="7" fill="#fff"/>
+<circle cx="900" cy="625" r="6" fill="#fff" stroke="#2b8a3e" stroke-width="3"/>
+<text x="886" y="631" font-size="17" text-anchor="end" font-weight="600" fill="#222">GPIO 35</text>
+<rect x="1120" y="60" width="240" height="290" rx="12" fill="#e8f5ea" stroke="#2d7d46" stroke-width="2.5"/>
+<text x="1290" y="203.0" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Driver 1</text>
+<text x="1290" y="227.0" font-size="15" text-anchor="middle" font-weight="400" fill="#555">ULN2003</text>
+<text x="1290" y="247.0" font-size="14" text-anchor="middle" font-weight="400" fill="#555">right side</text>
+<circle cx="1120" cy="200" r="7" fill="#fff"/>
+<circle cx="1120" cy="200" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="206" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN1</text>
+<circle cx="1120" cy="240" r="7" fill="#fff"/>
+<circle cx="1120" cy="240" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="246" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN2</text>
+<circle cx="1120" cy="280" r="7" fill="#fff"/>
+<circle cx="1120" cy="280" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="286" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN3</text>
+<circle cx="1120" cy="320" r="7" fill="#fff"/>
+<circle cx="1120" cy="320" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="326" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN4</text>
+<circle cx="1120" cy="90" r="7" fill="#fff"/>
+<circle cx="1120" cy="90" r="6" fill="#fff" stroke="#d62828" stroke-width="3"/>
+<text x="1134" y="96" font-size="17" text-anchor="start" font-weight="600" fill="#222">+</text>
+<circle cx="1120" cy="130" r="7" fill="#fff"/>
+<circle cx="1120" cy="130" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="1134" y="136" font-size="17" text-anchor="start" font-weight="600" fill="#222">−</text>
+<path d="M1360 189H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 197H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 205H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 213H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 221H1450" stroke="#889" stroke-width="3"/>
+<circle cx="1510" cy="205" r="68" fill="#eef1f4" stroke="#556" stroke-width="2.5"/>
+<text x="1510" y="195" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Motor 1</text>
+<text x="1510" y="217" font-size="14" text-anchor="middle" font-weight="400" fill="#555">28BYJ-48, 5 V</text>
+<text x="1510" y="237" font-size="14" text-anchor="middle" font-weight="400" fill="#555">lower arm</text>
+<rect x="1120" y="670" width="240" height="300" rx="12" fill="#e8f5ea" stroke="#2d7d46" stroke-width="2.5"/>
+<text x="1290" y="818.0" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Driver 2</text>
+<text x="1290" y="842.0" font-size="15" text-anchor="middle" font-weight="400" fill="#555">ULN2003</text>
+<text x="1290" y="862.0" font-size="14" text-anchor="middle" font-weight="400" fill="#555">left side</text>
+<circle cx="1120" cy="700" r="7" fill="#fff"/>
+<circle cx="1120" cy="700" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="706" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN1</text>
+<circle cx="1120" cy="740" r="7" fill="#fff"/>
+<circle cx="1120" cy="740" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="746" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN2</text>
+<circle cx="1120" cy="780" r="7" fill="#fff"/>
+<circle cx="1120" cy="780" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="786" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN3</text>
+<circle cx="1120" cy="820" r="7" fill="#fff"/>
+<circle cx="1120" cy="820" r="6" fill="#fff" stroke="#1c6dd0" stroke-width="3"/>
+<text x="1134" y="826" font-size="17" text-anchor="start" font-weight="600" fill="#222">IN4</text>
+<circle cx="1120" cy="900" r="7" fill="#fff"/>
+<circle cx="1120" cy="900" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="1134" y="906" font-size="17" text-anchor="start" font-weight="600" fill="#222">−</text>
+<circle cx="1120" cy="940" r="7" fill="#fff"/>
+<circle cx="1120" cy="940" r="6" fill="#fff" stroke="#d62828" stroke-width="3"/>
+<text x="1134" y="946" font-size="17" text-anchor="start" font-weight="600" fill="#222">+</text>
+<path d="M1360 804H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 812H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 820H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 828H1450" stroke="#889" stroke-width="3"/>
+<path d="M1360 836H1450" stroke="#889" stroke-width="3"/>
+<circle cx="1510" cy="820" r="68" fill="#eef1f4" stroke="#556" stroke-width="2.5"/>
+<text x="1510" y="810" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Motor 2</text>
+<text x="1510" y="832" font-size="14" text-anchor="middle" font-weight="400" fill="#555">28BYJ-48, 5 V</text>
+<text x="1510" y="852" font-size="14" text-anchor="middle" font-weight="400" fill="#555">elbow</text>
+<rect x="1120" y="375" width="240" height="120" rx="12" fill="#fff4e0" stroke="#b36b00" stroke-width="2.5"/>
+<text x="1290" y="423" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Sensor 1</text>
+<text x="1290" y="445" font-size="14" text-anchor="middle" font-weight="400" fill="#555">LM393 slot sensor</text>
+<text x="1290" y="465" font-size="14" text-anchor="middle" font-weight="400" fill="#555">shoulder</text>
+<circle cx="1120" cy="400" r="7" fill="#fff"/>
+<circle cx="1120" cy="400" r="6" fill="#fff" stroke="#e67700" stroke-width="3"/>
+<text x="1134" y="406" font-size="17" text-anchor="start" font-weight="600" fill="#222">VCC</text>
+<circle cx="1120" cy="435" r="7" fill="#fff"/>
+<circle cx="1120" cy="435" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="1134" y="441" font-size="17" text-anchor="start" font-weight="600" fill="#222">GND</text>
+<circle cx="1120" cy="470" r="7" fill="#fff"/>
+<circle cx="1120" cy="470" r="6" fill="#fff" stroke="#2b8a3e" stroke-width="3"/>
+<text x="1134" y="476" font-size="17" text-anchor="start" font-weight="600" fill="#222">D0</text>
+<rect x="1120" y="530" width="240" height="120" rx="12" fill="#fff4e0" stroke="#b36b00" stroke-width="2.5"/>
+<text x="1290" y="578" font-size="20" text-anchor="middle" font-weight="700" fill="#222">Sensor 2</text>
+<text x="1290" y="600" font-size="14" text-anchor="middle" font-weight="400" fill="#555">LM393 slot sensor</text>
+<text x="1290" y="620" font-size="14" text-anchor="middle" font-weight="400" fill="#555">elbow</text>
+<circle cx="1120" cy="555" r="7" fill="#fff"/>
+<circle cx="1120" cy="555" r="6" fill="#fff" stroke="#e67700" stroke-width="3"/>
+<text x="1134" y="561" font-size="17" text-anchor="start" font-weight="600" fill="#222">VCC</text>
+<circle cx="1120" cy="590" r="7" fill="#fff"/>
+<circle cx="1120" cy="590" r="6" fill="#fff" stroke="#222222" stroke-width="3"/>
+<text x="1134" y="596" font-size="17" text-anchor="start" font-weight="600" fill="#222">GND</text>
+<circle cx="1120" cy="625" r="7" fill="#fff"/>
+<circle cx="1120" cy="625" r="6" fill="#fff" stroke="#2b8a3e" stroke-width="3"/>
+<text x="1134" y="631" font-size="17" text-anchor="start" font-weight="600" fill="#222">D0</text>
+</g>
+<path d="M40 1078H84" stroke="#d62828" stroke-width="6" stroke-linecap="round"/>
+<text x="96" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">5 V</text>
+<path d="M168.5 1078H212.5" stroke="#222222" stroke-width="6" stroke-linecap="round"/>
+<text x="224.5" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">Ground (GND)</text>
+<path d="M382.5 1078H426.5" stroke="#e67700" stroke-width="6" stroke-linecap="round"/>
+<text x="438.5" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">3.3 V</text>
+<path d="M530.0 1078H574.0" stroke="#1c6dd0" stroke-width="6" stroke-linecap="round"/>
+<text x="586.0" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">Motor signals</text>
+<path d="M753.5 1078H797.5" stroke="#2b8a3e" stroke-width="6" stroke-linecap="round"/>
+<text x="809.5" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">Sensor signals</text>
+<circle cx="1010" cy="1078" r="6" fill="#222"/>
+<text x="1026" y="1084" font-size="17" text-anchor="start" font-weight="400" fill="#222">Wires joined. Crossing wires without a dot are not connected.</text>
+<circle cx="46" cy="1124" r="4" fill="#555"/>
+<text x="62" y="1130" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Sensors run on 3.3 V, never 5 V:</tspan> the ESP32 inputs can’t take 5 V. Leave the sensor pin A0 empty.</text>
+<circle cx="46" cy="1154" r="4" fill="#555"/>
+<text x="62" y="1160" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Never connect 5 V to the 3V3 pin.</tspan> Check + and − with a multimeter before you connect the ESP32.</text>
+<circle cx="46" cy="1184" r="4" fill="#555"/>
+<text x="62" y="1190" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Use a 5 V supply with + in the centre.</tspan> A 12 V adapter fits the same jack and would destroy the electronics.</text>
+<circle cx="46" cy="1214" r="4" fill="#555"/>
+<text x="62" y="1220" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Unplug the power supply</tspan> before you connect the ESP32’s own USB port to a computer.</text>
+<circle cx="46" cy="1244" r="4" fill="#555"/>
+<text x="62" y="1250" font-size="17" text-anchor="start" font-weight="400" fill="#222">Wire: 0.5 mm² from the jack, 0.34 mm² (22 AWG) for the other 5 V and ground wires. Pins are grouped for clarity: follow the names printed on your board, not the positions here.</text>
+</svg>

@@ -1,0 +1,1 @@
+{ "name": "sandcore", "version": "0.1.0", "description": "Hardware-independent motion core of the sand table", "frameworks": "*", "platforms": "*" }

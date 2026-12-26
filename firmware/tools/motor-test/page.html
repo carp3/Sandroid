@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandroid motor test</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4efe6,#1b1815);--card:light-dark(#fffdf9,#27231f);--text:light-dark(#2b2520,#efe8dd);--soft:light-dark(#6d6358,#b0a597);--line:light-dark(#ddd3c4,#40392f);--accent:light-dark(#8a5a1c,#e0b26c);--on:light-dark(#fff,#1b1815);--red:light-dark(#b3261e,#c9372e);--green:light-dark(#2b7a3d,#6cc07f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:24px 16px 40px}
+h1{font-size:24px;margin:0}h2{font-size:19px;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px;align-content:start}
+.sensor{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line)}
+.sensor i{width:16px;height:16px;border-radius:50%;border:2px solid var(--soft);flex:none}
+.sensor.on{border-color:var(--green)}.sensor.on i{background:var(--green);border-color:var(--green)}
+.sensor small{margin-left:auto;text-align:right}
+small,.hint{color:var(--soft);font-size:14px}
+fieldset{border:0;margin:0;padding:0}legend,.name{font-weight:600;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;width:100%}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.pick label{position:relative;text-align:center;border:1px solid var(--line);border-radius:9px;padding:9px 4px;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick label:has(:checked){background:var(--accent);color:var(--on);border-color:var(--accent)}
+.pick label:has(:focus-visible),button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-weight:600;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button.go{background:var(--accent);color:var(--on);border-color:var(--accent)}button.stop{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+.live{font-variant-numeric:tabular-nums;min-height:46px}.live b{display:block}
+#problem{background:var(--red);color:#fff;padding:12px 14px;border-radius:10px;margin:0 0 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Motor test</h1><button class="stop" id="stop-all">Stop both (space bar)</button></header>
+  <p id="problem" role="alert" hidden></p>
+  <div class="cards" id="cards"></div>
+  <p class="hint">Directions are as seen from above. The motors also stop when you close this page or pull the USB cable. On USB power, turn only one motor at a time.</p>
+</main>
+<template id="card">
+  <section>
+    <h2></h2>
+    <div class="sensor"><i></i><span></span><small></small></div>
+    <fieldset><legend>Direction</legend><div class="pick" data-of="dir">
+      <label><input type="radio" value="1" checked>↺ Left</label><label><input type="radio" value="-1">↻ Right</label></div></fieldset>
+    <label><span class="name">Speed <output></output></span><input type="range" min="50" max="1000" step="10" value="200"></label>
+    <fieldset><legend>How far</legend><div class="pick" data-of="far">
+      <label><input type="radio" value="0" checked>Until stop</label><label><input type="radio" value="15">15°</label><label><input type="radio" value="90">90°</label><label><input type="radio" value="360">360°</label></div></fieldset>
+    <label class="check"><input type="checkbox"> Stop when the sensor sees the tab</label>
+    <div class="row"><button class="go">Start</button><button class="halt">Stop</button></div>
+    <div class="live"><b></b><small></small></div>
+  </section>
+</template>
+<script type="module">
+const $ = id => document.getElementById(id)
+const NAMES = [['Lower arm', 'motor 1, right side', 'Shoulder'], ['Upper arm', 'motor 2, left side', 'Elbow']]
+const WHY = { sensor: 'Stopped: the sensor saw the tab', done: 'Finished', stopped: 'Stopped', 'no contact': 'Stopped: lost contact with the page', '': 'Ready' }
+let perDegree = 34, problem = ''
+
+function complain(text) { $('problem').textContent = text; $('problem').hidden = !text }
+async function call(path, body) {
+  const r = await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Motor-Test': '1' }, body: body && JSON.stringify(body) })
+  const answer = await r.json()
+  if (!r.ok) throw new Error(answer.error)
+  return answer
+}
+const attempt = work => work().catch(e => complain(e.message === 'Failed to fetch' ? 'The test page server is not running on this Mac.' : e.message))
+
+const cards = NAMES.map(([name, where, sensor], i) => {
+  const el = $('card').content.firstElementChild.cloneNode(true), q = s => el.querySelector(s)
+  q('h2').append(name, ' ', Object.assign(document.createElement('small'), { textContent: where }))
+  el.querySelectorAll('.pick').forEach(p => p.querySelectorAll('input').forEach(x => { x.name = p.dataset.of + i }))
+  const value = of => +el.querySelector(`[data-of=${of}] :checked`).value
+  const speed = q('[type=range]'), box = q('[type=checkbox]')
+  const label = () => { q('output').textContent = `${speed.value} steps/s · ${(speed.value / perDegree).toFixed(1)}°/s` }
+  const go = () => attempt(() => call('/go', { motor: i + 1, speed: speed.value * value('dir'), degrees: value('far'), stopOnSensor: box.checked }))
+  let running = false
+  speed.oninput = label
+  // A change while it turns without an end takes effect at once.
+  const live = () => { if (running && value('far') === 0) go() }
+  speed.onchange = box.onchange = live
+  el.querySelectorAll('[data-of=dir] input').forEach(x => { x.onchange = live })
+  q('.go').onclick = go
+  q('.halt').onclick = () => attempt(() => call('/stop', { motor: i + 1 }))
+  $('cards').append(el)
+  label()
+  return m => {
+    running = !!m?.run
+    q('.go').disabled = !m
+    q('.sensor').classList.toggle('on', !!m?.sensor)
+    q('.sensor span').textContent = `${sensor} sensor: ${!m ? '–' : m.sensor ? 'blocked' : 'free'}`
+    q('.sensor small').textContent = !m ? '' : `seen ${m.seen}×` + (m.width ? `, last ${(m.width / perDegree).toFixed(1)}° wide` : '')
+    q('.live b').textContent = !m ? '' : running ? `Turning at ${Math.abs(m.speed)} steps/s` : WHY[m.why] ?? m.why
+    q('.live small').textContent = !m ? '' : `Sent ${(m.pos / perDegree).toFixed(1)}° in total since the start`
+    label()
+  }
+})
+const stopAll = () => attempt(() => call('/stop', {}))
+$('stop-all').onclick = stopAll
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); stopAll() } }, true)
+addEventListener('keyup', e => { if (e.code === 'Space') e.preventDefault() }, true)
+
+async function poll() {
+  try {
+    const s = await call('/state')
+    perDegree = s.perDegree
+    cards.forEach((show, i) => show(s.motors?.[i]))
+    if (s.problem || problem) complain(s.problem ?? '')
+    problem = s.problem ?? ''
+  } catch { cards.forEach(show => show()); complain(problem = 'The test page server is not running on this Mac.') }
+  setTimeout(poll, 120)
+}
+poll()
+</script>
+</body>
+</html>

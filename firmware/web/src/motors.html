@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)">
+<title>Sandroid test</title>
+<link rel="stylesheet" href="motors.css">
+</head>
+<body>
+<main id="test">
+  <a class="back" href="/">‹ Back to the table</a>
+  <header><h1>Motor and sensor test</h1><span id="online" role="status"></span></header>
+  <p id="state" aria-live="polite"></p>
+  <p class="error" id="error" role="alert" hidden></p>
+  <div class="row"><button id="stop-all" class="stop">Stop everything</button><button id="home">Test homing</button></div>
+  <div id="cards"></div>
+  <p class="hint">Left and right are as seen from above. The motors stop by themselves if you close this page or the Wi-Fi drops. After a test the table finds its home position again before it draws.</p>
+</main>
+<template id="card">
+  <section class="card">
+    <h2></h2>
+    <p class="sensor"><i></i><b></b><small></small></p>
+    <fieldset><legend>Direction</legend><div class="pick" data-of="dir">
+      <label><input type="radio" value="1" checked><span>↺ Left</span></label><label><input type="radio" value="-1"><span>↻ Right</span></label></div></fieldset>
+    <label class="slider">Speed <output></output><input type="range" min="50" max="1000" step="10" value="200"></label>
+    <fieldset><legend>How far</legend><div class="pick" data-of="far">
+      <label><input type="radio" value="0"><span>Until stop</span></label><label><input type="radio" value="15" checked><span>15°</span></label><label><input type="radio" value="90"><span>90°</span></label><label><input type="radio" value="360"><span>360°</span></label></div></fieldset>
+    <label class="check"><input type="checkbox"> Stop when the sensor sees the tab</label>
+    <div class="row"><button class="primary go">Start</button><button class="halt">Stop</button></div>
+    <p class="live" role="status"></p>
+  </section>
+</template>
+<script type="module" src="motors.js"></script>
+</body>
+</html>

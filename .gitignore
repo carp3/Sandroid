@@ -1,0 +1,7 @@
+.DS_Store
+.vscode/
+.pio/
+node_modules/
+*.lock
+.~*
+docs/assembly-guide.html

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)">
+<title>Sandroid</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d9bf94'/%3E%3Cpath d='M16 16a3 3 0 0 1 6 0 6 6 0 0 1-12 0 9 9 0 0 1 18 0' fill='none' stroke='%237d6138' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="setup" hidden>
+  <header><h1>Set up your sand table</h1></header>
+  <form id="wifi-form">
+    <p>Choose your home Wi-Fi. The table only works with 2.4 GHz networks.</p>
+    <div id="networks" class="list" role="radiogroup" aria-label="Wi-Fi networks"></div>
+    <button type="button" class="link" id="rescan">Search again</button>
+    <label id="ssid-field" hidden>Network name <input name="ssid" autocapitalize="none" autocorrect="off" maxlength="32"></label>
+    <label>Wi-Fi password <input name="password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" maxlength="63"></label>
+    <label class="check"><input type="checkbox" id="show-password"> Show password</label>
+    <label>Name of your table
+      <span class="suffix"><input name="host" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="31" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?" title="Letters a-z, numbers and dashes" required><i>.local</i></span>
+    </label>
+    <p class="hint">Later you open your table at <b id="host-hint"></b></p>
+    <p class="error" id="wifi-error" role="alert" hidden></p>
+    <button class="primary">Continue</button>
+    <button type="button" class="link" id="skip">Use the table without Wi-Fi</button>
+  </form>
+  <section id="joining" hidden>
+    <div class="spinner" id="spinner"></div>
+    <h2 id="join-title" aria-live="polite"></h2>
+    <p id="join-text"></p>
+    <div class="address">
+      <a id="address"></a>
+      <p id="address-ip" hidden>or <a></a></p>
+      <button type="button" id="copy">Copy address</button>
+    </div>
+    <div id="before" hidden>
+      <p>If the Wi-Fi “Sandroid” is still there after a minute, something went wrong. Connect to it again to see why.</p>
+      <button type="button" class="primary" id="connect">Connect now</button>
+      <button type="button" class="link" id="back">Back</button>
+    </div>
+    <div id="by-hand" hidden>
+      <h3>If your table doesn't open by itself</h3>
+      <ol>
+        <li>Connect your phone to your home Wi-Fi <b id="home-ssid"></b>.</li>
+        <li>Tap the address above, or type it in your browser.</li>
+        <li>Still nothing? Look for the table in the device list of your router, and open the IP address shown there.</li>
+      </ol>
+      <h3>If that doesn't work either</h3>
+      <p>Reset the Wi-Fi of the table in one of these ways:</p>
+      <ul>
+        <li>Hold the BOOT button on the ESP32 for 5 seconds while the table is on.</li>
+        <li>Switch the table on and off 5 times, with less than 10 seconds between them.</li>
+      </ul>
+      <p>Then connect to the Wi-Fi “Sandroid” and start again. Your patterns are kept.</p>
+    </div>
+  </section>
+</main>
+
+<main id="table" hidden>
+  <header><h1>Sandroid</h1><span id="online" role="status"></span></header>
+
+  <div class="sand"><canvas id="live" role="img" aria-label="The table seen from above"></canvas><i id="ball" hidden></i></div>
+
+  <section class="now">
+    <h2 id="title" aria-live="polite"></h2>
+    <p id="detail"></p>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="row" id="idle-buttons">
+      <button id="home">Home</button>
+      <button id="clear">Clear sand</button>
+    </div>
+    <div class="row" id="busy-buttons" hidden>
+      <button id="pause">Pause</button>
+      <button id="stop">Stop</button>
+    </div>
+    <label class="slider">Speed <output id="speed-value"></output>
+      <input type="range" id="speed" min="1" max="30" step="1">
+    </label>
+  </section>
+
+  <section>
+    <div class="head"><h2>Patterns</h2><button class="primary small" id="upload">Upload</button></div>
+    <input type="file" id="file" accept=".thr,.svg,image/svg+xml,text/plain,application/octet-stream" hidden>
+    <a class="button" href="/editor">Design your own</a>
+    <div id="patterns" class="list"></div>
+    <div id="empty" hidden>
+      <p>No patterns yet. Upload a .thr or .svg file, or start with a few samples.</p>
+      <button id="samples">Add samples</button>
+    </div>
+    <p class="hint" id="storage"></p>
+  </section>
+
+  <section>
+    <details id="drawing-settings">
+      <summary>Drawing</summary>
+      <label class="check"><input type="checkbox" data-setting="clearFirst"> Clear the sand before each pattern</label>
+    </details>
+    <details id="motor-settings">
+      <summary>Motors and calibration</summary>
+      <h3>1. Turn each arm</h3>
+      <p>Seen from above, + must turn the arm counter-clockwise. If it goes the other way, switch on “Reversed”.</p>
+      <div class="arm"><b>Lower arm</b><button data-jog="1,-15">−15°</button><button data-jog="1,15">+15°</button>
+        <label class="check"><input type="checkbox" data-setting="reverse1"> Reversed</label></div>
+      <div class="arm"><b>Upper arm</b><button data-jog="2,-15">−15°</button><button data-jog="2,15">+15°</button>
+        <label class="check"><input type="checkbox" data-setting="reverse2"> Reversed</label></div>
+      <h3>2. Check the sensors</h3>
+      <p>Put a piece of paper into each sensor. Its value must change.</p>
+      <p class="sensors">Shoulder <b id="sensor1"></b> Elbow <b id="sensor2"></b></p>
+      <h3>3. Check the home position</h3>
+      <p>Tap the button. Both arms must end in one straight line, pointing to the right when the USB sockets face you. If an arm stops too far counter-clockwise, enter by how many degrees. If it stops too early, use a minus.</p>
+      <button id="stretch">Stretch the arms</button>
+      <div class="pair">
+        <label>Lower arm ° <input type="number" inputmode="text" step="0.5" min="-180" max="180" data-setting="offset1"></label>
+        <label>Upper arm ° <input type="number" inputmode="text" step="0.5" min="-180" max="180" data-setting="offset2"></label>
+      </div>
+      <h3>Fine tuning</h3>
+      <p>Play is how far a motor turns before its arm follows, when it changes direction. Start with 0. If the motors hum and don't move, lower the motor speed.</p>
+      <div class="pair">
+        <label>Play, lower arm ° <input type="number" inputmode="decimal" step="0.1" min="0" max="10" data-setting="backlash1"></label>
+        <label>Play, upper arm ° <input type="number" inputmode="decimal" step="0.1" min="0" max="10" data-setting="backlash2"></label>
+        <label>Fastest motor speed (steps/s) <input type="number" inputmode="numeric" step="50" min="100" max="1000" data-setting="stepRate"></label>
+      </div>
+      <h3>Something doesn't move?</h3>
+      <p>Turn each motor on its own, at any speed, and watch the sensors live.</p>
+      <a class="button" href="/test">Motor and sensor test</a>
+      <button id="reset-motors">Reset to defaults</button>
+      <p class="error" id="reset-error" role="alert" hidden></p>
+    </details>
+    <details>
+      <summary>Wi-Fi</summary>
+      <p id="wifi-info"></p>
+      <label class="check"><input type="checkbox" data-setting="light"> Blink the blue light while there is no Wi-Fi</label>
+      <button id="forget">Change Wi-Fi</button>
+    </details>
+    <details>
+      <summary>Firmware update</summary>
+      <p id="version"></p>
+      <p>Choose the firmware.bin of the new version. If the power fails during the update, the table keeps the old version.</p>
+      <input type="file" id="firmware" accept=".bin,application/octet-stream" hidden>
+      <button id="update">Choose file</button>
+      <progress id="update-progress" max="1" value="0" hidden></progress>
+      <p id="update-text" role="status"></p>
+    </details>
+  </section>
+</main>
+
+<dialog id="sheet">
+  <form method="dialog">
+    <div class="sand"><canvas id="preview" role="img" aria-label="Preview of the pattern"></canvas></div>
+    <label id="name-field">Name <input id="name" maxlength="40" autocomplete="off"></label>
+    <h2 id="sheet-title"></h2>
+    <p id="sheet-info"></p>
+    <p class="error" id="sheet-error" role="alert" hidden></p>
+    <button type="button" class="primary" id="sheet-main"></button>
+    <div class="row"><button type="button" id="sheet-delete">Delete</button><button value="close">Close</button></div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
