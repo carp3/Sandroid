@@ -23,6 +23,8 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 input[type=checkbox] { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; }
 label { display: block; margin-top: 10px; }
 label.check { display: flex; align-items: center; gap: 8px; }
+input[type=text] { font: inherit; width: 100%; min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); }
+label.pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 output { float: right; color: var(--soft); }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
@@ -31,8 +33,8 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 172px minma
 nav, aside { padding: 12px; overflow-y: auto; }
 nav { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 nav h2 { margin: 12px 0 0; }
-#shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-#shapes button { padding: 0 4px; font-size: 13px; font-weight: 500; }
+#shapes, #patterns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#shapes button, #patterns button { padding: 0 4px; font-size: 13px; font-weight: 500; }
 [data-tool][aria-pressed=true] { background: var(--text); color: var(--bg); border-color: var(--text); }
 aside { border-left: 1px solid var(--line); }
 section { margin-top: 18px; }
@@ -72,6 +74,6 @@ body.playing nav, body.playing aside { opacity: .4; pointer-events: none; }
   #board { flex: none; aspect-ratio: 1; }
   nav { flex-direction: row; flex-wrap: wrap; border: 0; border-top: 1px solid var(--line); }
   nav h2 { display: none; }
-  #shapes { display: contents; }
+  #shapes, #patterns { display: contents; }
   aside { border: 0; border-top: 1px solid var(--line); }
 }

@@ -14,6 +14,13 @@ async function call(method, path, body, ms = 8000, own = method !== 'GET') {
 export const get = async (path, ms, own) => (await call('GET', path, undefined, ms, own)).json()
 export const post = async (path, values = {}) => (await call('POST', path, new URLSearchParams(values))).json()
 const patternPath = name => 'patterns/' + encodeURIComponent(name)
+
+// Names are limited to 48 bytes in the table's memory.
+export function safeName(text) {
+  let name = text.replace(/[\/\\\x00-\x1f]/g, '-').replace(/^[.\s]+/, '').trim()
+  while (new TextEncoder().encode(name).length > 48) name = [...name].slice(0, -1).join('')
+  return name
+}
 export const loadPattern = async name => (await call('GET', patternPath(name), undefined, 30000)).arrayBuffer()
 export const savePattern = (name, data) => call('PUT', patternPath(name), new Blob([data]), 60000)
 export const deletePattern = name => call('DELETE', patternPath(name))

@@ -1,9 +1,12 @@
-import { get, post, savePattern } from '../../web/src/api.js'
+import { get, post, safeName, savePattern } from '../../web/src/api.js'
 import { encode, parseThr } from '../../web/src/convert.js'
 import { sleep } from '../../web/src/dom.js'
+import { REACH } from '../../web/src/geometry.js'
 import { readSvgLines } from '../../web/src/svg.js'
+import { textLines } from './font.js'
+import { crowded } from './links.js'
 import * as M from './model.js'
-import { Player, fit, sand, timeline } from './sand.js'
+import { Player, approachLine, fit, sand, timeline } from './sand.js'
 import { autoThreshold, traceImage } from './trace.js'
 
 const $ = id => document.getElementById(id)
@@ -11,21 +14,32 @@ const canvas = $('canvas')
 const STORE = 'sandroid-editor'
 
 let objects = [], selected = null, tool = 'select'
+let options = M.DEFAULTS                       // where the line starts and ends, and how it gets from shape to shape
+let groove = 4                                 // mm, belongs to the table and not to the design
 let undoStack = [], redoStack = []
 let drag = null, pen = null, hover = null      // pen: the lines being drawn right now
 let taken = []                                 // points of an unfinished line that undo removed
 let cache = null                               // route and pattern of the current objects
+let live = false                               // a slider is moving: skip the slow parts
 let playing = null
 
 // ---------- state and history ----------
 
 // Objects are replaced, never changed in place, so the history can share them.
-function commit(next, select = selected) {
-  undoStack.push(objects)
+function remember(before = objects) {
+  undoStack.push({ objects: before, options })
   if (undoStack.length > 100) undoStack.shift()
   redoStack = []
   taken = []
+}
+function commit(next, select = selected) {
+  remember()
   setObjects(next, select)
+}
+function setOption(key, value) {
+  remember()
+  options = { ...options, [key]: value }
+  setObjects(objects)
 }
 function setObjects(next, select = selected) {
   objects = next
@@ -34,17 +48,18 @@ function setObjects(next, select = selected) {
   update()
 }
 const replace = (old, next) => objects.map(o => o === old ? next : o)
-const change = (next, remember = true) => {
+const change = (next, keep = true) => {
   const list = replace(selected, next)
-  if (remember) commit(list, next)
+  if (keep) commit(list, next)
   else { objects = list; selected = next; cache = null; update() }
 }
 const step = (from, to) => {
   if (!from.length) return
   const i = objects.indexOf(selected)
-  to.push(objects)
+  to.push({ objects, options })
   const next = from.pop()
-  setObjects(next, next[i] || null)
+  options = next.options
+  setObjects(next.objects, next.objects[i] || null)
 }
 // While a line is being placed, undo and redo work on its points.
 function undo() {
@@ -62,11 +77,13 @@ function redo() {
 let saveTimer
 function autosave() {
   clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => { try { localStorage.setItem(STORE, M.saveProject(objects)) } catch {} }, 600)
+  saveTimer = setTimeout(() => { try { localStorage.setItem(STORE, M.saveProject(objects, options)) } catch {} }, 600)
 }
 
+// While something is being dragged, links are straight. That is fast enough for every frame.
+const routed = () => cache ||= M.route(objects, { ...options, hide: options.hide && !drag && !live })
 const pattern = () => {
-  if (!cache) cache = M.route(objects)
+  routed()
   if (cache.points === undefined) cache.points = cache.line.length > 1 ? M.toPattern(cache.line) : null
   return cache.points
 }
@@ -113,8 +130,18 @@ function render() {
   c.stroke()
 
   c.lineJoin = c.lineCap = 'round'
-  if (!cache) cache = M.route(objects)
+  routed()
+  if ($('wide').checked && cache.line.length) {
+    c.lineWidth = groove / REACH * s; c.strokeStyle = '#8b6c3e38'
+    polyline(c, cache.line); c.stroke()
+    c.strokeStyle = '#d9730d66'
+    for (const l of cache.crowd?.parts || []) { polyline(c, l); c.stroke() }
+  }
   if ($('links').checked) {
+    if (cache.points) {
+      c.setLineDash([1, 5]); c.lineWidth = 1.5; c.strokeStyle = '#7d613899'
+      polyline(c, M.thin(approachLine(cache.points), .002)); c.stroke()
+    }
     c.setLineDash([4, 5]); c.lineWidth = 1.5; c.strokeStyle = '#7d613899'
     for (const l of cache.links) { polyline(c, l); c.stroke() }
     c.setLineDash([])
@@ -171,7 +198,12 @@ function update() {
   $('undo').disabled = !undoStack.length && !(tool === 'line' && pen)
   $('redo').disabled = !redoStack.length && !taken.length
   $('export').disabled = $('simulate').disabled = !objects.length
-  if (drawButton) drawButton.disabled = sending || !objects.length
+  for (const b of tableButtons) b.disabled = sending || !objects.length
+  $('hide').checked = options.hide
+  $('start').value = options.start
+  $('end').value = options.end
+  $('groove').value = groove
+  $('groove-value').textContent = `${groove} mm`
   $('shortest').disabled = objects.length < 2
   for (const b of document.querySelectorAll('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === tool)
 
@@ -198,6 +230,19 @@ function update() {
     $('copies').value = o.copies
     $('copies-value').textContent = o.copies
     $('mirror').checked = o.mirror
+    $('nest').value = o.nest
+    $('nest-value').textContent = o.nest
+    $('inner').value = o.inner * 100
+    $('inner-value').textContent = `${Math.round(o.inner * 100)}%`
+    $('twist').value = o.twist
+    $('twist-value').textContent = `${o.twist}°`
+    $('nest-more').hidden = o.nest < 2
+    $('text-field').hidden = o.kind !== 'text'
+    if (o.kind === 'text') {
+      if (document.activeElement !== $('text') || $('text').value.slice(0, M.MAX_TEXT) !== o.params.text) $('text').value = o.params.text
+      const { missing } = textLines(o.params.text)
+      $('text-missing').textContent = missing.length ? `Can't draw: ${missing.join(' ')}` : ''
+    }
     // the sliders are built again only for another shape, so dragging one is not interrupted
     const specs = M.SHAPES[o.kind]?.params || {}
     const key = o.kind + objects.indexOf(o)
@@ -226,7 +271,7 @@ function stats() {
   clearTimeout(statsTimer)
   statsTimer = setTimeout(() => {
     const el = $('stats')
-    if (drag) return
+    if (drag || live) return
     const points = pattern()
     if (!points) return el.replaceChildren()
     const { seconds, length } = timeline(points, 10)
@@ -239,6 +284,14 @@ function stats() {
       warn.textContent = 'The red parts are outside the sand. They will be drawn along the edge.'
       el.append(warn)
     }
+    cache.crowd ||= crowded(cache.line, groove / REACH)
+    if (cache.crowd.share > .05) {
+      const warn = document.createElement('span')
+      warn.className = 'warn'
+      warn.textContent = `About ${Math.round(cache.crowd.share * 100)}% of the lines are closer together than one groove (orange). They will blur.`
+      el.append(warn)
+    } else cache.crowd.parts = []
+    render()
   }, 250)
 }
 const duration = s => s < 90 ? `${Math.round(s)} s` : s < 5400 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`
@@ -246,8 +299,14 @@ const duration = s => s < 90 ? `${Math.round(s)} s` : s < 5400 ? `${Math.round(s
 // A slider changes the object while it moves, and adds one history step when it is released.
 function liveSlider(input, make) {
   let before = null
-  input.oninput = () => { before ||= objects; change(make(+input.value), false) }
-  input.onchange = () => { if (before) { undoStack.push(before); redoStack = []; before = null; update() } }
+  input.oninput = () => { before ||= objects; live = true; change(make(input.type === 'range' ? +input.value : input.value), false) }
+  input.onchange = () => {
+    live = false
+    if (!before) return
+    remember(before)
+    before = cache = null
+    update()
+  }
 }
 
 // ---------- pointer ----------
@@ -357,7 +416,7 @@ canvas.onpointerup = canvas.onpointercancel = () => {
     if (long) return commit([...objects, M.fromStrokes('Drawing', [line])], null)
     return render()
   }
-  if (d.moved) { undoStack.push(d.before); redoStack = [] }
+  if (d.moved) { remember(d.before); cache = null }
   update()
 }
 
@@ -392,14 +451,24 @@ function duplicate() {
   add({ ...selected, x: selected.x + .08, y: selected.y - .08 })
 }
 
-for (const [kind, { name }] of Object.entries(M.SHAPES)) {
+for (const [kind, { name, pattern }] of Object.entries(M.SHAPES)) {
   const b = document.createElement('button')
   b.textContent = name
   b.onclick = () => add(M.shape(kind))
-  $('shapes').append(b)
+  $(pattern ? 'patterns' : 'shapes').append(b)
 }
+$('add-text').onclick = () => {
+  add(M.textObject('Sand'))
+  $('text').focus()
+  $('text').select()
+}
+$('text').maxLength = M.MAX_TEXT
+liveSlider($('text'), text => M.retext(selected, text))
 for (const b of document.querySelectorAll('[data-tool]')) b.onclick = () => setTool(b.dataset.tool)
 liveSlider($('copies'), copies => ({ ...selected, copies }))
+liveSlider($('nest'), nest => ({ ...selected, nest }))
+liveSlider($('inner'), inner => ({ ...selected, inner: inner / 100 }))
+liveSlider($('twist'), twist => ({ ...selected, twist }))
 $('mirror').onchange = e => change({ ...selected, mirror: e.target.checked })
 $('center').onclick = () => change({ ...selected, x: 0, y: 0 })
 $('fit').onclick = () => {
@@ -410,7 +479,15 @@ $('delete').onclick = remove
 $('undo').onclick = undo
 $('redo').onclick = redo
 $('shortest').onclick = () => commit(M.shortest(objects))
-$('links').onchange = render
+$('links').onchange = $('wide').onchange = render
+$('hide').onchange = e => setOption('hide', e.target.checked)
+for (const id of ['start', 'end']) $(id).onchange = e => setOption(id, e.target.value)
+$('groove').oninput = e => {
+  groove = +e.target.value
+  if (cache) cache.crowd = undefined
+  try { localStorage.setItem(STORE + '-groove', groove) } catch {}
+  update()
+}
 $('new').onclick = () => {
   if (objects.length && !confirm('Start a new design? You can undo this.')) return
   commit([], null)
@@ -465,12 +542,17 @@ $('export').onclick = () => {
 }
 $('save').onclick = () => {
   const name = askName('.sanddesign.json')
-  if (name) download(name, M.saveProject(objects))
+  if (name) download(name, M.saveProject(objects, options))
 }
 
 async function importFile(file) {
   const name = file.name.replace(/(\.sanddesign)?\.[^.]*$/, '').slice(0, 60) || 'Import'
-  if (/\.json$/i.test(file.name)) return commit(M.loadProject(await file.text()), null)
+  if (/\.json$/i.test(file.name)) {
+    const design = M.loadProject(await file.text())
+    remember()
+    options = design.options
+    return setObjects(design.objects, null)
+  }
   if (/\.thr$/i.test(file.name)) {
     return add(M.fromStrokes(name, [M.patternToStroke(parseThr(await file.text()))]))
   }
@@ -547,44 +629,55 @@ async function traceDialog(file, name) {
 
 // ---------- drawing on the table ----------
 
-// Only the copy of the editor that the table serves has this button. TABLE is set by build.mjs.
-let drawButton = null, sending = false
+// Only the copy of the editor that the table serves has these buttons. TABLE is set by build.mjs.
+let tableButtons = [], sending = false
 const ON_TABLE = 'From editor'                     // the pattern's name on the table, replaced each time
 
-async function drawNow() {
+// Sends the design with `work`. The buttons are off meanwhile, and problems are shown.
+async function send(work) {
   const points = pattern()
   if (!points) return
   sending = true
   update()
-  try {
-    if ((await get('status')).state !== 'idle') {
-      if (!confirm('The table is busy. Stop it and draw this now?')) return
-      await post('stop')
-      for (let i = 0; (await get('status')).state !== 'idle'; i++) {
-        if (i > 20) throw new Error('The table did not stop. Please try again.')
-        await sleep(300)
-      }
+  try { await work(encode(points)) } catch (e) { alert(e.message) }
+  sending = false
+  update()
+}
+
+async function drawNow(data) {
+  if ((await get('status')).state !== 'idle') {
+    if (!confirm('The table is busy. Stop it and draw this now?')) return
+    await post('stop')
+    for (let i = 0; (await get('status')).state !== 'idle'; i++) {
+      if (i > 20) throw new Error('The table did not stop. Please try again.')
+      await sleep(300)
     }
-    await savePattern(ON_TABLE, encode(points))
-    await post('draw', { name: ON_TABLE })
-    try { localStorage.setItem(STORE, M.saveProject(objects)) } catch {}
-    location.assign('/')                            // the table's page shows the progress, with pause and stop
-  } catch (e) {
-    alert(e.message)
-  } finally {
-    sending = false
-    update()
   }
+  await savePattern(ON_TABLE, data)
+  await post('draw', { name: ON_TABLE })
+  try { localStorage.setItem(STORE, M.saveProject(objects, options)) } catch {}
+  location.assign('/')                            // the table's page shows the progress, with pause and stop
+}
+
+async function saveOnTable(data) {
+  const name = safeName(prompt('Name on the table', localStorage.getItem(STORE + '-name') || 'My pattern') || '')
+  if (!name) return
+  const { items } = await get('patterns')
+  if (items.some(p => p.name === name)) {
+    const now = await get('status')
+    if (now.state !== 'idle' && now.pattern === name) throw new Error(`The table is drawing “${name}” right now. Please choose another name.`)
+    if (!confirm(`Replace the old “${name}”?`)) return
+  }
+  await savePattern(name, data)
+  localStorage.setItem(STORE + '-name', name)
+  alert(`“${name}” is saved on the table.`)
 }
 
 if (TABLE) {
-  drawButton = document.createElement('button')
-  drawButton.id = 'draw'
-  drawButton.className = 'primary'
-  drawButton.textContent = 'Draw in sand'
-  drawButton.title = 'Send this design to the table and start drawing'
-  drawButton.onclick = drawNow
-  $('export').after(drawButton)
+  tableButtons = [['save-table', '', 'Save to table', 'Keep this design in the list on the table', saveOnTable],
+    ['draw', 'primary', 'Draw in sand', 'Send this design to the table and start drawing', drawNow]].map(([id, className, textContent, title, work]) =>
+    Object.assign(document.createElement('button'), { id, className, textContent, title, onclick: () => send(work) }))
+  $('export').after(...tableButtons)
 }
 
 // ---------- simulation ----------
@@ -600,6 +693,7 @@ function startPlaying() {
   if (!points) return
   const line = timeline(points, +$('speed').value)
   playing = { points, line, time: 0, paused: false, last: null }
+  player.groove = groove
   player.load(line)
   // start with a rate that shows the whole drawing in about 20 seconds
   const rates = [...$('rate').options].map(o => +o.value)
@@ -626,7 +720,7 @@ function frame(now) {
   player.show(p.time, $('arms').checked)
   const share = p.line.seconds ? p.time / p.line.seconds : 1
   $('scrub').value = Math.round(share * 1000)
-  $('hint').textContent = `${duration(p.time)} of ${duration(p.line.seconds)} on the real table · ${Math.floor(share * 100)}%`
+  $('hint').textContent = `${p.time < p.line.started ? 'Going to the start · ' : ''}${duration(p.time)} of ${duration(p.line.seconds)} on the real table · ${Math.floor(share * 100)}%`
   if (share >= 1 && !p.paused) { p.paused = true; $('pause').textContent = 'Replay' }
   requestAnimationFrame(frame)
 }
@@ -653,7 +747,8 @@ $('speed').onchange = () => {
 
 new ResizeObserver(() => { if (!playing) render() }).observe($('board'))
 try {
+  groove = Math.min(10, Math.max(1, +localStorage.getItem(STORE + '-groove') || groove))
   const saved = localStorage.getItem(STORE)
-  if (saved) objects = M.loadProject(saved)
+  if (saved) ({ objects, options } = M.loadProject(saved))
 } catch {}
 update()

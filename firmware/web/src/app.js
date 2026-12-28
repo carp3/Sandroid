@@ -1,4 +1,4 @@
-import { deletePattern, get, loadPattern, post, savePattern, sendFirmware } from './api.js'
+import { deletePattern, get, loadPattern, post, safeName, savePattern, sendFirmware } from './api.js'
 import { decode, encode, parseThr, samples, simplify } from './convert.js'
 import { $, duration, kb, show, sleep } from './dom.js'
 import { measure } from './geometry.js'
@@ -171,13 +171,6 @@ async function openSaved(p) {
     paint($('preview'), points)
     $('sheet-info').textContent = describe(points, p.size)
   } catch (e) { if (job === sheetJob) fail($('sheet-error'), e) }
-}
-
-// Names are limited to 48 bytes in the table's memory.
-function safeName(text) {
-  let name = text.replace(/[\/\\\x00-\x1f]/g, '-').replace(/^[.\s]+/, '').trim()
-  while (new TextEncoder().encode(name).length > 48) name = [...name].slice(0, -1).join('')
-  return name
 }
 
 $('upload').onclick = () => $('file').click()

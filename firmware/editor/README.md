@@ -7,9 +7,16 @@ There are two copies, built from the same source:
 | Copy | Where | Difference |
 |---|---|---|
 | Your website | `dist/index.html`, made by `npm run build` here | Download the `.thr` file and upload it to the table |
-| The table | `http://sandroid.local/editor`, part of the firmware | Also has **Draw in sand** |
+| The table | `http://sandroid.local/editor`, part of the firmware | Also has **Save to table** and **Draw in sand** |
 
-**Draw in sand** saves the design on the table as “From editor” (replacing the last one), starts drawing and opens the table's page.
+**Save to table** keeps the design in the table's list under a name you choose. **Draw in sand** saves the design on the table as “From editor” (replacing the last one), starts drawing and opens the table's page.
+
+## Made for sand
+
+- **Grooves have a width.** Set it under **Sand**. The simulation draws it, and lines that are too close together turn orange. 4 mm is a guess until it is measured on a finished table.
+- **The ball can't be lifted.** Ways between shapes go over lines that are there anyway, or along the edge.
+- **The line can start and end in the centre or on the edge.** That is where the ball is after clearing the sand, so its way to the start doesn't show.
+- **Patterns** are single lines without breaks, and **Text** uses letters made of single lines.
 
 The website copy is one static file. Put it on any web server. It needs no backend, and imported files stay in the browser.
 

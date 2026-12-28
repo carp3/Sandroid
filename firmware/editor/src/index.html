@@ -27,6 +27,9 @@
     <button data-tool="line" title="Straight lines, click by click (L)">Lines</button>
     <h2>Shapes</h2>
     <div id="shapes"></div>
+    <button id="add-text">Text</button>
+    <h2>Patterns</h2>
+    <div id="patterns"></div>
   </nav>
 
   <div id="stage">
@@ -52,11 +55,19 @@
     </div>
     <section id="props" hidden>
       <h2 id="prop-title"></h2>
+      <label id="text-field">Text <input type="text" id="text" autocomplete="off"><span class="warn" id="text-missing"></span></label>
       <div id="shape-params"></div>
       <label>Copies around the centre <output id="copies-value"></output>
         <input type="range" id="copies" min="1" max="24" step="1">
       </label>
       <label class="check"><input type="checkbox" id="mirror"> Mirror</label>
+      <label>Shrinking copies <output id="nest-value"></output>
+        <input type="range" id="nest" min="1" max="20" step="1">
+      </label>
+      <div id="nest-more">
+        <label>Smallest copy <output id="inner-value"></output><input type="range" id="inner" min="0" max="95" step="5"></label>
+        <label>Turn each copy <output id="twist-value"></output><input type="range" id="twist" min="-45" max="45" step="1"></label>
+      </div>
       <div class="row">
         <button id="center">Centre</button>
         <button id="fit">Fill table</button>
@@ -70,7 +81,19 @@
       <h2>Drawing order</h2>
       <ol id="layers"></ol>
       <button id="shortest" title="Change the order so the connecting lines get shorter">Shorten connections</button>
-      <label class="check"><input type="checkbox" id="links" checked> Show connecting lines</label>
+      <label class="pick">Start at <select id="start">
+        <option value="auto">Centre or edge</option><option value="centre">Centre</option><option value="edge">Edge</option><option value="any">First shape</option>
+      </select></label>
+      <label class="pick">End at <select id="end">
+        <option value="any">Last shape</option><option value="auto">Centre or edge</option><option value="centre">Centre</option><option value="edge">Edge</option>
+      </select></label>
+      <label class="check" title="Goes over lines that are there anyway, or along the edge"><input type="checkbox" id="hide"> Hide connecting lines</label>
+      <label class="check" title="Dashed: between shapes. Dotted: the ball's way to the start after clearing the sand"><input type="checkbox" id="links" checked> Show connecting lines</label>
+    </section>
+    <section>
+      <h2>Sand</h2>
+      <label>Groove width <output id="groove-value"></output><input type="range" id="groove" min="1" max="10" step="0.5"></label>
+      <label class="check"><input type="checkbox" id="wide" checked> Show groove width</label>
     </section>
     <p id="stats"></p>
   </aside>
