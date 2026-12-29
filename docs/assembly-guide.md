@@ -1,10 +1,10 @@
 # Sandroid assembly guide
 
-![The finished table](images/22b.jpg)
+![The finished table](images/25b.jpg)
 
-Sandroid is a small 3D-printed table that draws in sand. Two motors under the tray move a magnet, and the magnet pulls a steel ball through the sand. This guide shows the version with ball bearings.
+Sandroid is a small 3D-printed table that draws in sand. Two motors under the tray move a magnet, and the magnet pulls a steel ball through the sand. It takes 25 steps, from the printed parts to the first drawing.
 
-**Status:** the design is checked for collisions on the computer. The bearing version has not been built and tested yet, so test-print the sleeve and the bearing test piece first.
+**Print the small test pieces first:** `bearing_test.stl`, `sleeves.stl` and `rail_test.stl` with the elbow block. Every printer is a little different, and these show whether the fits work before you print the big parts.
 
 ## What you need
 
@@ -17,12 +17,13 @@ Sandroid is a small 3D-printed table that draws in sand. Two motors under the tr
 | Shell | `shell.stl` | As it lies in the file. No supports. |
 | Tray | `tray.stl` | No supports. |
 | Central gear | `elbow_drive.stl` | No supports. |
-| Lower arm | `lower_arm.stl` | Snap off the small support foot under the tab afterwards. |
+| Lower arm | `lower_arm.stl` | No supports. |
+| Elbow block | `elbow_block.stl` | Support **only under the tab**. Keep it off the slanted sides and out of the holes. |
 | Upper arm | `upper_arm.stl` | No supports. |
 | Sleeve | `sleeves.stl` | Prints three sizes. Use the one that fits your post. |
 | Gear spacer | `gear_spacer.stl` |  |
-| Elbow foot and elbow ring | `elbow_spacers.stl` | Two tiny parts. Print them slowly. |
-| Bearing test | `bearing_test.stl` | Print this first. It only checks the fit. |
+| Bearing test | `bearing_test.stl` | Test piece. Each bearing must push in by hand. |
+| Rail test | `rail_test.stl` | Test piece. The elbow block must slide in by hand without wobbling. |
 
 ### Movement
 
@@ -54,15 +55,17 @@ Sandroid is a small 3D-printed table that draws in sand. Two motors under the tr
 |---|---|
 | 4 | M3×8 screw, for the sensors |
 | 4 | M3×10 screw, for the motors |
-| 1 | M3×16 socket-head screw, for the elbow |
-| 9 | M3 nut |
-| 4 | M3 washer, 9 mm wide |
+| 1 | M3×16 screw, for the elbow |
+| 2 | M3×25 screw with a low button head (1.7 mm or less), for the small belt |
+| 12 | M3 nut |
+| 4 | M3 washer, 9 mm wide, for the motors |
+| 2 | M3 washer, 7 mm wide or less, for the elbow |
 | 6 | Small cable tie: 2 for the drivers, 4 for the wires |
 | 130 g | Fine dry sand, 0.1 to 0.3 mm |
 
 ### Tools
 
-Screwdriver, 2.5 mm hex key, small hex key for the grub screws, soldering iron, crimping tool, multimeter, scissors or side cutter.
+Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut driver or thin pliers, soldering iron, crimping tool, multimeter, scissors or side cutter.
 
 ## Prepare
 
@@ -110,7 +113,7 @@ Screwdriver, 2.5 mm hex key, small hex key for the grub screws, soldering iron, 
 
 - Slide a nut into the side pocket of each post.
 - Lower the motors in, with the wires towards the outer wall.
-- Add a washer and an M3×10 screw on each side. Leave them slightly loose: you'll tension the belts in step 19.
+- Add a washer and an M3×10 screw on each side. Leave them slightly loose: you'll tension the belts in step 20.
 
 ## Wiring
 
@@ -144,7 +147,7 @@ Screwdriver, 2.5 mm hex key, small hex key for the grub screws, soldering iron, 
 ![Step 9](images/09.jpg)
 
 - Connect the jack to the power board, then the power board to both drivers and the ESP32.
-- **Leave the wire on the ESP32's 5V pin off for now.** You'll measure the voltage first, in step 20.
+- **Leave the wire on the ESP32's 5V pin off for now.** You'll measure the voltage first, in step 22.
 
 | Wire | From | To | Colour | Length (mm) |
 |---|---|---|---|---|
@@ -213,83 +216,121 @@ Screwdriver, 2.5 mm hex key, small hex key for the grub screws, soldering iron, 
 ![Step 15](images/15b.jpg)
 
 - Press one 6705ZZ in from below and one from above.
-- Push an M3 nut into the slot under the end of the arm. It can slide, but it can't turn.
+- Press only on the outer ring of the bearing.
 
-### 16. Slide on the lower arm
+### 16. Build the elbow block
 
 ![Step 16](images/16a.jpg)
 ![Step 16](images/16b.jpg)
 
-- Lower the arm onto the central gear.
-- Put the 200 mm belt around the arm and the pulley of motor 1.
+- Put a 7 mm washer on the M3×16 screw and push it up through the block from below. Add the second washer and nut 1 on top, and **tighten it hard**. The screw is now a fixed shaft.
+- Drop two nuts into the slots from below and start the two M3×25 screws from the outside.
+- Slide the block all the way into the rails of the lower arm. If it's too tight, shave or sand the slanted sides a little.
 
-### 17. Prepare the upper arm
+### 17. Slide on the lower arm
 
 ![Step 17](images/17a.jpg)
 ![Step 17](images/17b.jpg)
 
-- Press one 693ZZ in from below.
-- From above, drop in the elbow ring, then press in the second 693ZZ.
-- Push the magnet into its pocket from below. If it's loose, use a small drop of glue.
+- Lower the arm onto the central gear.
+- Put the 200 mm belt around the arm and the pulley of motor 1.
 
-### 18. Join the two arms
+### 18. Prepare the upper arm
 
 ![Step 18](images/18a.jpg)
 ![Step 18](images/18b.jpg)
 
-- Put the elbow foot on the hole at the end of the lower arm.
-- Lay the 122 mm belt around the small gear in the centre.
-- Set the upper arm on the foot and put the belt around its gear.
-- Push the M3×16 screw through both bearings and turn it into the nut. Don't tighten it fully yet.
+- Press both 693ZZ in from above, directly on each other.
+- Push the magnet into its pocket from below. If it's loose, use a small drop of glue.
 
-### 19. Tension the belts
+### 19. Join the two arms
 
 ![Step 19](images/19a.jpg)
 ![Step 19](images/19b.jpg)
 
+- Lay the 122 mm belt around the small gear in the centre.
+- Lower the upper arm onto the screw and put the belt around its gear.
+- Add nut 2 with a drop of nail varnish. Tighten it only until the arm has no play and still turns freely.
+
+### 20. Tension the belts
+
+![Step 20](images/20a.jpg)
+![Step 20](images/20b.jpg)
+
 - Slide both motors outwards until the belts are straight, then tighten their screws.
-- Pull the upper arm outwards to tension the small belt, then tighten the elbow screw.
+- Turn both elbow screws in by the same amount, a little at a time. This pushes the block outwards and tensions the small belt.
 - The belts should be just tight enough not to skip. Too tight makes the motors work harder.
 - Turn both arms through a full circle by hand. Nothing may touch a wire or a sensor.
 
 ## First start
 
-### 20. Plug it in
+### 21. Load the firmware
 
-![Step 20](images/20.jpg)
+![Step 21](images/21.jpg)
 
-- **With no power connected,** load the firmware over the ESP32's own USB port, then unplug the USB cable.
+- **Leave the 5 V supply unplugged.** Connect the ESP32's own USB port to your computer, with a cable that carries data.
+- Install PlatformIO once, with the command for your computer.
+- Download the project from [github.com/carp3/Sandroid](https://github.com/carp3/Sandroid), open a terminal in its `firmware` folder and run the second command. The first time takes a few minutes. It's done when you see **SUCCESS**.
+- Unplug the USB cable.
+
+| Computer | Install PlatformIO | Load the firmware | Good to know |
+|---|---|---|---|
+| Mac | `brew install platformio` | `pio run -t upload` | Needs [Homebrew](https://brew.sh). |
+| Windows | `py -m pip install platformio` | `py -m platformio run -t upload` | Needs [Python](https://www.python.org/downloads/). If no COM port appears, install the driver for your board's USB chip (CP210x or CH340). |
+| Linux | `pipx install platformio` | `pio run -t upload` | If the port is refused, run `sudo usermod -aG dialout $USER`, then log out and in again. |
+
+**Without a terminal, on any system:** install [VS Code](https://code.visualstudio.com) with the PlatformIO extension, open the `firmware` folder and click Upload (the arrow at the bottom). **Stuck at “Connecting…”?** Hold the BOOT button on the ESP32 until the upload starts.
+
+### 22. Plug it in
+
+![Step 22](images/22.jpg)
+
 - Plug in the 5 V supply and measure at the power board: IN + to IN − must show about 5 V, and 3.3 V to GND must show 0 V.
 - Unplug it, connect the ESP32's 5V wire, and plug the supply in again.
 
 > **5 V only, with + in the centre.** A 12 V adapter fits the same jack, but it destroys the electronics.
 
-### 21. Find the home position
+### 23. Connect it to your Wi-Fi
 
-![Step 21](images/21.jpg)
+![Step 23](images/23.jpg)
 
-- Connect your phone to the Wi-Fi **Sandroid** and follow the setup page. Then open `http://sandroid.local`.
-- Open **Motors and calibration** and follow its three steps.
-- Tap **Home**. Both arms turn until the sensors see their tabs. If something doesn't move, use the **Motor and sensor test** on the same page.
+- The table opens its own hotspot. Connect your phone to the Wi-Fi **Sandroid**. The setup page opens by itself. If not, open `http://192.168.4.1`.
+- Choose your home Wi-Fi (2.4 GHz), enter the password and tap **Continue**. Copy the address, then tap **Connect now**.
+- Wait half a minute, check that your phone is on your home Wi-Fi again, and open `http://sandroid.local`.
 
-### 22. Tray, sand, ball
+### 24. Calibrate the arms
 
-![Step 22](images/22a.jpg)
-![Step 22](images/22b.jpg)
+![Step 24](images/24a.jpg)
+![Step 24](images/24b.jpg)
 
-- Set the tray on the ribs.
+- **This step is needed once.** Without it, drawings are bent and off centre. The tray must still be off.
+- Tap **Calibrate the arms** on the table's page and turn the table until the USB port faces you.
+- Check that both arms turn the right way. If one doesn't, tap **Wrong way**.
+- Point the lower arm, then the upper arm, at the pillar next to the USB port. Then check that the magnet stops exactly above the centre.
+- If something doesn't move, open **Motors and calibration** and use the **Motor and sensor test**.
+
+### 25. Tray, sand, ball
+
+![Step 25](images/25a.jpg)
+![Step 25](images/25b.jpg)
+
+- Set the tray on the ribs. **If it turns in the shell,** hold it still with a small piece of sticky tape at the edge.
 - Pour in about 130 g of sand and level it. It should be about 3 mm deep.
-- Place the ball above the magnet and draw your first pattern.
+- Place the ball above the magnet, choose a pattern and start your first drawing.
 
 ## If something doesn't work
 
 | Problem | What to do |
 |---|---|
-| An arm turns the wrong way | Switch on “Reversed” for that arm under Motors and calibration. |
+| An arm turns the wrong way | Tap **Calibrate the arms** under Motors and calibration, then **Wrong way** for that arm. |
 | A sensor never sees its tab | Check that the tab passes through the middle of the fork. Move the sensor in its slots, or stick aluminium foil flat on the tab. The foil must not stick out. |
 | A motor hums but doesn't turn | Loosen the belt a little and turn the gear by hand. If it moves easily, lower the motor speed. |
+| The tray turns in the shell | Hold it still with a small piece of sticky tape at the edge. |
+| The table doesn't open at sandroid.local | Look for it in the device list of your router and open its IP address. To set up the Wi-Fi again, hold the BOOT button on the ESP32 for 5 seconds while the table is running. |
+| Drawings are bent or off centre | Calibrate the arms again. Also do this after you take off the small belt. |
+| The block is too tight in the rails | Shave or sand its slanted sides a little. |
 | An arm feels stiff | The bearing may be pressed in crooked, or the wrong ring was pressed. Take it out and press it in straight. |
-| The ball jerks | Lay a thin, smooth plastic sheet on the tray, under the sand, and test by hand with the magnet. |
+| The ball jerks or gets lost | Lower the speed, use a little less sand, and lay a thin, smooth plastic sheet on the tray under the sand. **Clear sand** on the table's page picks up a lost ball. |
 
 ## Diagrams
 

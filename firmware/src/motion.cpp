@@ -14,12 +14,12 @@ namespace {
 
 using namespace sand;
 
-enum class Order : uint8_t { Stop, Home, Clear, Draw, Jog, Stretch, Test };
+enum class Order : uint8_t { Stop, Home, Clear, Draw, Jog, Pose, Nudge, Test };
 struct Command {
   uint32_t id;
   Order order;
   int motor;
-  float degrees;
+  float degrees, degrees2;
   char name[patterns::kMaxName + 1];
 };
 
@@ -321,6 +321,26 @@ void runTest() {
   }
 }
 
+// Turn one arm, then move the home position by the same amount: the arm turned, its angle stays.
+void correct(int m, float degrees) {
+  if (!isHomed) return;
+  state = State::Moving;
+  useSettings(kClearSpeed);
+  const Joints from = planner.joints();
+  Joints to = from;
+  (m ? to.a2 : to.a1) += degrees;
+  if (planner.turnTo(to)) waitUntilDone();
+  dropQueue();                                      // after a stop: count only what it really turned
+  planner.sync(position[0], position[1]);
+  const double turned = m ? planner.joints().a2 - from.a2 : planner.joints().a1 - from.a1;
+  portENTER_CRITICAL(&mux);
+  position[m] = position[m] - lround(turned * kStepsPerDegree);
+  portEXIT_CRITICAL(&mux);
+  float& offset = m ? settings.offset2 : settings.offset1;
+  offset = std::remainder(offset - turned, 360.0);
+  settings.save();
+}
+
 void carryOut(const Command& c) {
   useSettings(settings.speed);
   switch (c.order) {
@@ -336,11 +356,15 @@ void carryOut(const Command& c) {
       if (planner.turnTo(j)) waitUntilDone();
       break;
     }
-    case Order::Stretch:
-      if (!findSensors()) break;                 // home again, so new corrections count
+    case Order::Pose: {
+      if (!(c.motor ? findSensors() : ensureHomed())) break;
       state = State::Moving;
-      if (planner.begin(0, 1)) waitUntilDone();
+      useSettings(kClearSpeed);
+      const Joints j = planner.joints();
+      if (planner.turnTo({nearestTurn(c.degrees, j.a1), nearestTurn(c.degrees2, j.a2)})) waitUntilDone();
       break;
+    }
+    case Order::Nudge: correct(c.motor == 2, c.degrees); break;
   }
 }
 
@@ -376,12 +400,13 @@ void task(void*) {
   }
 }
 
-void give(Order order, int motor = 0, float degrees = 0, const char* name = "") {
+void give(Order order, int motor = 0, float degrees = 0, const char* name = "", float degrees2 = 0) {
   Command c{};
   c.id = ++newest;                               // cancels whatever is running
   c.order = order;
   c.motor = motor;
   c.degrees = degrees;
+  c.degrees2 = degrees2;
   strlcpy(c.name, name, sizeof c.name);
   latest = order;
   if (order != Order::Test) {                    // a normal command ends the motor test
@@ -437,7 +462,20 @@ void home() { give(Order::Home); }
 void clear() { give(Order::Clear); }
 void draw(const String& name) { give(Order::Draw, 0, 0, name.c_str()); }
 void jog(int motor, float degrees) { give(Order::Jog, motor, degrees); }
-void stretch() { give(Order::Stretch); }
+
+// `newest` differs from `current` while a command waits for the motion task.
+bool isFree() { return newest.load() == current.load() && state == State::Idle; }
+bool pose(float angle1, float angle2, bool homeFirst) {
+  if (!isFree()) return false;
+  give(Order::Pose, homeFirst, angle1, "", angle2);
+  return true;
+}
+bool nudge(int motor, float degrees) {
+  if (!isFree() || !isHomed) return false;
+  give(Order::Nudge, motor, degrees);
+  return true;
+}
+
 void stop() { give(Order::Stop); }
 
 void pause(bool on) {
@@ -447,8 +485,7 @@ void pause(bool on) {
 }
 
 bool testGo(int motor, float speed, float degrees, bool stopOnSensor) {
-  // `newest` differs from `current` while a command waits for the motion task.
-  if (latest != Order::Test && (newest.load() != current.load() || state != State::Idle)) return false;
+  if (latest != Order::Test && !isFree()) return false;
   const int m = motor == 2;
   lastSign = millis();
   portENTER_CRITICAL(&mux);

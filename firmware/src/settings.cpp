@@ -15,6 +15,7 @@ void Settings::load() {
   clearFirst = p.getBool("clear", clearFirst);
   stepRate = p.getFloat("rate", stepRate);
   reverse1 = p.getBool("rev1", reverse1);
+  calibrated = p.getBool("calib", calibrated);
   reverse2 = p.getBool("rev2", reverse2);
   offset1 = p.getFloat("off1", offset1);
   offset2 = p.getFloat("off2", offset2);
@@ -36,6 +37,7 @@ void Settings::resetMotors() {
   offset2 = fresh.offset2;
   backlash1 = fresh.backlash1;
   backlash2 = fresh.backlash2;
+  calibrated = fresh.calibrated;
   save();
 }
 
@@ -52,6 +54,7 @@ void Settings::save() const {
   p.putFloat("lash1", backlash1);
   p.putFloat("lash2", backlash2);
   p.putBool("light", light);
+  p.putBool("calib", calibrated);
   p.end();
 }
 

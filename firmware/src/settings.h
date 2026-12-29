@@ -11,6 +11,7 @@ struct Settings {
   bool reverse1 = false, reverse2 = false;
   float offset1 = 0, offset2 = 0;       // degrees, corrects the home position
   float backlash1 = 0, backlash2 = 0;   // degrees
+  bool calibrated = false;   // the calibration page was finished once
   bool light = true;         // blink the blue LED while there is no Wi-Fi
   // network
   String hostname, ssid, password;

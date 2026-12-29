@@ -9,7 +9,7 @@ import { walk } from './src/geometry.js'
 let setup = !!process.env.SETUP, offUntil = 0, booted = Date.now(), slot = 'A', version = '0.1.0'
 const FAST = 40                                  // draws this many times faster than the real table
 const files = new Map(process.env.EMPTY || setup ? [] : Object.entries(samples).map(([n, f]) => [n, Buffer.from(encode(simplify(f())))]))
-const settings = { speed: 10, clearFirst: false, stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, light: true }
+const settings = { speed: 10, clearFirst: false, stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, light: true, calibrated: !!process.env.CALIBRATED }
 const idle = () => ({ state: 'idle', x: at.x, y: at.y, progress: 0, point: 0, seconds: 0, pattern: '' })
 let at = { x: .4, y: .5 }, homed = false, job = null, paused = false, wifi = { state: 'idle', error: '', host: 'sandroid', ip: '' }
 
@@ -20,7 +20,7 @@ function draw(name) {
 }
 const short = state => { job = { state, path: Array.from({ length: 60 * FAST }, (_, i) => [at.x * (1 - i / 60 / FAST), at.y * (1 - i / 60 / FAST), 0]), k: 0, pattern: '' } }
 setInterval(() => {
-  if (!job || paused) return
+  if (!job || paused || job.arms) return
   job.k += settings.speed * FAST / 10
   if (job.k >= job.path.length) { job = null; homed = true } else [at.x, at.y] = job.path[job.k | 0]
 }, 100)
@@ -29,6 +29,22 @@ const status = () => ({
     ...(job.state === 'drawing' && { progress: job.k / job.path.length, point: job.path[job.k | 0][2], seconds: job.k / settings.speed }) }),
   homed: homed || job?.state === 'drawing', sensor1: Date.now() / 3000 % 2 > 1, sensor2: false, error: '', setup, host: wifi.host, ip: setup ? '' : '192.168.1.50', version, slot, uptime: (Date.now() - booted) / 1000 | 0, memory: 180000,
 })
+
+// ---------- calibration: arms that were put together wrong by 7 and -23 degrees ----------
+const arms = { real: [0, 0], wrong: [7, -23], goal: null, wait: 0 }
+function turn(d1, d2) {
+  const start = Date.now(), wait = arms.wait
+  arms.wait = 0
+  job = { state: wait ? 'homing' : 'moving', path: [], k: 0, pattern: '', arms: true }
+  const mine = job
+  setTimeout(() => { if (job === mine) job.state = 'moving' }, wait)
+  setTimeout(() => {
+    if (job !== mine) return
+    if (arms.goal) { arms.real = arms.goal.map((g, i) => g + arms.wrong[i] - settings['offset' + (i + 1)]); arms.goal = null; homed = true }
+    else arms.real = [arms.real[0] + d1, arms.real[1] + d2]
+    job = null
+  }, wait + 600)
+}
 
 // ---------- motor test ----------
 const perDegree = 33.9648, spins = [0, 1].map(() => ({ run: false, speed: 0, pos: 0, sensor: false, seen: 0, width: 0, why: '', left: 0, stop: false }))
@@ -65,6 +81,7 @@ createServer(async (req, res) => {
   switch (`${req.method} ${url.pathname}`) {
     case 'GET /': res.setHeader('content-type', 'text/html'); return res.end(await bundle())
     case 'GET /editor': res.setHeader('content-type', 'text/html'); return res.end(await bundleEditor())
+    case 'GET /calibrate': res.setHeader('content-type', 'text/html'); return res.end(await bundle('calibrate'))
     case 'GET /test': res.setHeader('content-type', 'text/html'); return res.end(await bundle('motors'))
     case 'GET /api/test':
       if (req.headers['x-sandroid']) lastSign = Date.now()
@@ -84,13 +101,20 @@ createServer(async (req, res) => {
       return json(settings)
     case 'POST /api/settings/reset-motors':
       job = null
-      Object.assign(settings, { stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0 })
+      Object.assign(settings, { stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, calibrated: false })
       return json(settings)
     case 'GET /api/patterns': return json({ used: 16384 + [...files.values()].reduce((a, f) => a + f.length, 0), total: 1441792, items: [...files].map(([n, f]) => ({ name: n, points: f.readUInt32LE(4), length: f.readUInt32LE(8), size: f.length })) })
     case 'POST /api/draw': spins.forEach(m => halt(m, 'stopped')); draw(form.name); paused = false; return json({})
     case 'POST /api/home': spins.forEach(m => halt(m, 'stopped')); short('homing'); return json({})
     case 'POST /api/clear': short('clearing'); return json({})
-    case 'POST /api/stretch': case 'POST /api/jog': short('moving'); return json({})
+    case 'POST /api/jog': turn(...(form.motor === '1' ? [+form.degrees, 0] : [0, +form.degrees])); return json({})
+    case 'POST /api/pose':
+      if (job) return refuse(409, 'The table is busy. Stop it first.')
+      arms.wait = form.home === '1' || !homed ? 2000 : 0; arms.goal = [+form.angle1, +form.angle2]; turn(0, 0); return json({})
+    case 'POST /api/nudge':
+      if (job || !homed) return refuse(409, 'The table is busy, or it does not know its home position yet.')
+      settings['offset' + form.motor] -= +form.degrees; turn(...(form.motor === '1' ? [+form.degrees, 0] : [0, +form.degrees])); return json({})
+    case 'GET /api/arms': return json(arms.real)
     case 'POST /api/stop': job = null; paused = false; return json({})
     case 'POST /api/pause': paused = form.on === '1'; return json({})
     case 'GET /api/networks': return json({ scanning: false, items: [{ ssid: 'Home', rssi: -50 }, { ssid: 'Home', rssi: -80 }, { ssid: 'Neighbour <b>', rssi: -82 }] })

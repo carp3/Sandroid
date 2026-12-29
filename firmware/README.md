@@ -3,8 +3,6 @@
 **Sandroid: a small 3D-printed sand drawing table with an ESP32.** The ESP32 moves a magnet under the sand, and a steel ball draws the pattern.
 You control it from your phone. There is no app, cloud or account.
 
-> **Status:** the firmware builds and its maths is tested on a computer. It has not run on a finished table yet.
-
 ## What it does
 
 - Opens its own hotspot on the first start and helps you connect it to your home Wi-Fi
@@ -44,20 +42,28 @@ The motors are 28BYJ-48 (5 V). Pins are set in [src/config.h](src/config.h) and 
 
 ## Install
 
-You need [PlatformIO](https://platformio.org/install/cli). [Node.js](https://nodejs.org) is only needed if you change the web page or the [editor](editor/README.md).
+1. Unplug the 5 V supply and connect the ESP32's own USB port to your computer, with a cable that carries data.
+2. Install [PlatformIO](https://platformio.org/install/cli) once.
+3. Download this project, open a terminal in this `firmware` folder and load the firmware. It's done when you see **SUCCESS**.
 
-Connect the ESP32's own USB port with a cable that carries data, then run this in this folder:
+| Computer | Install PlatformIO | Load the firmware | Good to know |
+|---|---|---|---|
+| Mac | `brew install platformio` | `pio run -t upload` | Needs [Homebrew](https://brew.sh). |
+| Windows | `py -m pip install platformio` | `py -m platformio run -t upload` | Needs [Python](https://www.python.org/downloads/). If no COM port appears, install the driver for your board's USB chip (CP210x or CH340). |
+| Linux | `pipx install platformio` | `pio run -t upload` | If the port is refused, run `sudo usermod -aG dialout $USER`, then log out and in again. |
 
-```bash
-pio run -t upload
-```
+**Without a terminal:** install [VS Code](https://code.visualstudio.com) with the PlatformIO extension, open this folder and click Upload (the arrow at the bottom).
+
+**Stuck at "Connecting…"?** Hold the BOOT button on the ESP32 until the upload starts.
+
+[Node.js](https://nodejs.org) is only needed if you change the web page or the [editor](editor/README.md).
 
 ## First start
 
 1. Connect your phone to the Wi-Fi **Sandroid**. The setup page opens by itself. If not, open `http://192.168.4.1`.
 2. Choose your home Wi-Fi, enter the password and tap **Continue**. The page shows the address of your table, `http://sandroid.local`. Copy it, then tap **Connect now**.
 3. iPhones now close the setup page. That is normal. Wait half a minute, check that your phone is on your home Wi-Fi again and open the address in your browser. In a normal browser window the page opens your table by itself. Save the address as a bookmark or on your home screen.
-4. Open **Motors and calibration** and follow the three steps before the first drawing.
+4. Open **Motors and calibration** and tap **Calibrate the arms** before the first drawing. The page shows you each step.
 
 **Starting Wi-Fi setup again:** use one of these.
 - Hold the BOOT button on the ESP32 for 5 seconds while the table is running.

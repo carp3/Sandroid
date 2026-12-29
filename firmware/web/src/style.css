@@ -45,6 +45,8 @@ section { margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { #ball { transition: none; } }
 
+.notice { margin: 8px 0 12px; padding: 14px 16px; border: 2px solid var(--accent); border-radius: 14px; background: var(--card); }
+.notice p { margin: 0; color: var(--text); }
 .now { margin-top: 12px; }
 button {
   font: inherit; font-weight: 600; min-height: 48px; padding: 0 18px; border-radius: 12px; cursor: pointer;
@@ -54,6 +56,7 @@ a.button {
   display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 600; text-decoration: none;
 }
+a.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 button:active, a.button:active { opacity: .7; }
 button:disabled { opacity: .5; cursor: default; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -103,7 +106,6 @@ summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--s
 .arm { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 10px; }
 .arm b { flex: 1 0 100%; font-weight: 500; }
 #reset-motors { margin-top: 20px; }
-.sensors b { color: var(--text); margin-right: 20px; }
 
 dialog {
   width: min(480px, 100%); max-width: 100%; max-height: 94vh; margin: auto auto 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom));

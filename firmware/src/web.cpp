@@ -13,6 +13,8 @@ extern const uint8_t pageStart[] asm("_binary_web_dist_index_html_gz_start");
 extern const uint8_t pageEnd[] asm("_binary_web_dist_index_html_gz_end");
 extern const uint8_t motorPageStart[] asm("_binary_web_dist_motors_html_gz_start");
 extern const uint8_t motorPageEnd[] asm("_binary_web_dist_motors_html_gz_end");
+extern const uint8_t calibratePageStart[] asm("_binary_web_dist_calibrate_html_gz_start");
+extern const uint8_t calibratePageEnd[] asm("_binary_web_dist_calibrate_html_gz_end");
 extern const uint8_t editorPageStart[] asm("_binary_web_dist_editor_html_gz_start");
 extern const uint8_t editorPageEnd[] asm("_binary_web_dist_editor_html_gz_end");
 
@@ -141,12 +143,12 @@ esp_err_t getHello(httpd_req_t* r) {
 
 esp_err_t getSettings(httpd_req_t* r) {
   const Settings& s = settings;
-  char text[300];
+  char text[360];
   snprintf(text, sizeof text,
            "{\"speed\":%.1f,\"clearFirst\":%s,\"stepRate\":%.0f,\"reverse1\":%s,\"reverse2\":%s,"
-           "\"offset1\":%.2f,\"offset2\":%.2f,\"backlash1\":%.2f,\"backlash2\":%.2f,\"light\":%s}",
+           "\"offset1\":%.2f,\"offset2\":%.2f,\"backlash1\":%.2f,\"backlash2\":%.2f,\"light\":%s,\"calibrated\":%s}",
            s.speed, json::boolean(s.clearFirst), s.stepRate, json::boolean(s.reverse1), json::boolean(s.reverse2),
-           s.offset1, s.offset2, s.backlash1, s.backlash2, json::boolean(s.light));
+           s.offset1, s.offset2, s.backlash1, s.backlash2, json::boolean(s.light), json::boolean(s.calibrated));
   return sendJson(r, text);
 }
 
@@ -162,6 +164,7 @@ esp_err_t postSettings(httpd_req_t* r) {
   f.number("backlash1", settings.backlash1, 0, 10);
   f.number("backlash2", settings.backlash2, 0, 10);
   f.flag("light", settings.light);
+  f.flag("calibrated", settings.calibrated);
   settings.save();
   return getSettings(r);
 }
@@ -192,6 +195,29 @@ esp_err_t postJog(httpd_req_t* r) {
   f.number("motor", motor, 1, 2);
   f.number("degrees", angle, -360, 360);
   motion::jog(motor < 1.5 ? 1 : 2, angle);
+  return ok(r);
+}
+
+// ---------- calibration ----------
+
+esp_err_t postPose(httpd_req_t* r) {
+  const Form f(r);
+  float angle1 = 0, angle2 = 0;
+  bool homeFirst = false;
+  f.number("angle1", angle1, -360, 360);
+  f.number("angle2", angle2, -360, 360);
+  f.flag("home", homeFirst);
+  if (!motion::pose(angle1, angle2, homeFirst)) return refuse(r, kConflict, "The table is busy. Stop it first.");
+  return ok(r);
+}
+
+esp_err_t postNudge(httpd_req_t* r) {
+  const Form f(r);
+  float motor = 0, angle = 0;
+  f.number("motor", motor, 0, 2);
+  f.number("degrees", angle, -30, 30);
+  if (motor != 1 && motor != 2) return refuse(r, kBad, "Please choose an arm.");
+  if (!motion::nudge((int)motor, angle)) return refuse(r, kConflict, "The table is busy, or it does not know its home position yet.");
   return ok(r);
 }
 
@@ -325,11 +351,13 @@ const Route routes[] = {
   {HTTP_POST, "/api/draw", postDraw},
   {HTTP_POST, "/api/home", [](httpd_req_t* r) { motion::home(); return ok(r); }},
   {HTTP_POST, "/api/clear", [](httpd_req_t* r) { motion::clear(); return ok(r); }},
-  {HTTP_POST, "/api/stretch", [](httpd_req_t* r) { motion::stretch(); return ok(r); }},
+  {HTTP_POST, "/api/pose", postPose},
+  {HTTP_POST, "/api/nudge", postNudge},
   {HTTP_POST, "/api/stop", [](httpd_req_t* r) { motion::stop(); return ok(r); }},
   {HTTP_POST, "/api/pause", postPause},
   {HTTP_POST, "/api/jog", postJog},
   {HTTP_GET, "/test", [](httpd_req_t* r) { return sendPage(r, motorPageStart, motorPageEnd); }},
+  {HTTP_GET, "/calibrate", [](httpd_req_t* r) { return sendPage(r, calibratePageStart, calibratePageEnd); }},
   {HTTP_GET, "/editor", [](httpd_req_t* r) { return sendPage(r, editorPageStart, editorPageEnd); }},
   {HTTP_GET, "/api/test", getTest},
   {HTTP_POST, "/api/test/go", postTestGo},

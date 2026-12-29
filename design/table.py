@@ -2,7 +2,7 @@
   python3 table.py assembly SHOULDER ELBOW out.json [--plain]   full layout (--plain: no belt teeth, faster)
   python3 table.py moving out.json                          jointed version, belts linked
   python3 table.py part NAME out.json                           one part, lying as it prints
-Parts: shell tray elbow_drive lower_arm upper_arm sleeve sleeves gear_spacer elbow_spacers bearing_test test socket_test nut_test"""
+Parts: shell tray elbow_drive lower_arm elbow_block upper_arm sleeve sleeves gear_spacer rail_test bearing_test test socket_test nut_test"""
 import json, math, sys
 
 # ---- sizes you may want to change ----
@@ -22,13 +22,18 @@ TRAY_Z = 66.3; H = 79
 # ---- layers ----
 Z_A1, Z_A2 = 28.4, 42.0      # bearings of the elbow drive on the sleeve
 Z_B1, Z_B2 = 36.9, 47.2      # bearings of the lower arm on the elbow drive
-Z_C1, Z_C2 = 52.4, 58.2      # bearings of the upper arm on the M3 x 16 elbow screw
+Z_C1, Z_C2 = 54.3, 58.3      # bearings of the upper arm, directly on each other, on the M3 x 16 elbow screw
 Z_TAB = 47.8                 # shoulder tab, 1.8 thick: 2.4 mm below the upper fork, 2.2 mm above the motor pulley
-Z_NUT = 48.6                 # the elbow nut sits below this
+Z_HEAD = 48.7                # the elbow screw points up: its head sits below this, then washer, 2.2 mm of block, washer, nut, bearings, nut
 Z_EL = 28.0           # elbow drive flange
 Z_SH = 36.4           # shoulder pulley flange
 Z_ARM = 44.4; ARM_T = 7   # lower arm plate: thick, because its bending is multiplied by the full reach
 Z_TOP = Z_ARM + ARM_T; Z_D = Z_TOP + .5; Z_UP = Z_TOP + 8.9; UP_T = 5.2
+# ---- split lower arm: the elbow block slides in a V rail, two M3 x 25 screws push it away from the hub ----
+RAIL = 0.15           # gap on each side of the rail: more if the block jams, less if it wobbles
+Y_T, Z_T = 6.8, 47.7  # tension screws: sideways, height
+X_ROOT, X_TIP, X_RAIL = 26, 21.8, 44     # solid part of the hub, where the screw tips push, end of the rails
+B_IN, B_OUT = 14, 7   # block: from the elbow inwards and outwards
 FACE2, FACE1 = 20.2, 28.6     # motor shaft faces
 SOCK, SOCK_Z = 298, 16   # power jack: direction and height
 Z_CONE = 46.6         # centre pivot: straight below, 45 degree cone above
@@ -53,6 +58,15 @@ def wall_cut(body, d, r0, l, pts):      # cut through a wall facing direction d;
     add("sketch.create", plane=dict(origin=[round(o[0], 4), round(o[1], 4), 0], x_dir=[round(-math.sin(rad(d)), 6), round(math.cos(rad(d)), 6), 0], y_dir=[0, 0, 1]), name=f"sk{n}")
     add("sketch.line", points=[[round(x, 4), round(y, 4)] for x, y in pts], closed=True); add("sketch.finish")
     add("solid.extrude", sketch=f"sk{n}", distance=l, operation="cut", targets=[body], name=f"ex{n}")
+def along(body, d, r0, l, pts, op="join"):      # profile (sideways, height) pushed outwards in direction d
+    global n; n += 1; o = pol(r0, d); f = 1 if FLIP is None else -1
+    add("sketch.create", plane=dict(origin=[round(o[0], 4), round(o[1], 4), 0], x_dir=[round(-math.sin(rad(d)), 6), round(math.cos(rad(d)), 6), 0], y_dir=[0, 0, 1]), name=f"sk{n}")
+    add("sketch.line", points=[[round(f*y, 4), round(z if FLIP is None else FLIP-z, 4)] for y, z in pts], closed=True); add("sketch.finish")
+    p = dict(sketch=f"sk{n}", distance=round(l, 4), operation=op, name=f"ex{n}")
+    p.update({"body_name": body} if op == "new" else {"targets": [body]}); add("solid.extrude", **p)
+def rail(g=0, over=0):      # cross-section of the block; g = gap, over = longer above and below for the cut
+    a, b, m = 10.6+g, 12+g, Z_ARM+ARM_T/2
+    return [(-a, Z_ARM-over), (a, Z_ARM-over), (a, Z_ARM), (b, m), (a, Z_TOP), (a, Z_TOP+over), (-a, Z_TOP+over), (-a, Z_TOP), (-b, m), (-a, Z_ARM)] if over else [(-a, Z_ARM), (a, Z_ARM), (b, m), (a, Z_TOP), (-a, Z_TOP), (-b, m)]
 def poly(body, pts, z, h, op="join"):
     global n; n += 1
     add("sketch.create", plane="XY", offset=round(zmap(z, h), 4), name=f"sk{n}")
@@ -176,26 +190,36 @@ def elbow_drive(b="Elbow drive", ph=0):
     d = B_POST[1]+POCKET
     cyl(b, d, Z_EL-1, Z_A2+4-Z_EL+1, op="cut"); cone(b, d+1.2, d, Z_EL, .6, op="cut")
     cone(b, 19, 0, Z_A2+4, 9.5, op="cut")               # ledge for the outer ring, then room for the tip of the post
+def fork(b, sh, x0, op="join"):                         # root and the two rails; the block slides between them
+    poly(b, turned(rect(x0, -15, X_RAIL, 15), sh), Z_ARM, ARM_T, op)
+def fork_cuts(b, sh):
+    along(b, sh, X_ROOT, X_RAIL-X_ROOT+1, rail(RAIL, 1), "cut")
+    for s in (-1, 1): bore(b, 3.6, X_ROOT-X_TIP+1, turned([(X_TIP, s*Y_T)], sh)[0], Z_T, pol(1, sh))      # blind holes: the screw tips push on their ends
 def lower_arm(b="Lower arm", sh=0):
-    e = pol(ARM, sh)
     cone(b, 39.5, 37.3, Z_SH, 1.1, op="new"); pulley(b, 60, Z_SH+1, 7.2, phase=sh); cyl(b, 41, Z_ARM, ARM_T)
-    poly(b, bar((0, 0), e, 16), Z_ARM, ARM_T); cyl(b, 18, Z_ARM, ARM_T, e)
-    poly(b, bar(pol(ARM+6, sh), pol(59, sh), 6), Z_TAB, 1.8)             # tab for the shoulder sensor
-    if FLIP is not None:                                                # loose foot: the tab prints as a bridge from the arm to it
-        poly("Tab foot", bar(pol(56.6, sh), pol(59.4, sh), 7), Z_TAB+2, Z_TOP-Z_TAB-2, "new")
+    fork(b, sh, 10)
     d = B_ARM[1]+POCKET
     cyl(b, d, Z_SH-1, Z_B1+4-Z_SH+1, op="cut"); cyl(b, 30, Z_SH-1, 17, op="cut"); cyl(b, d, Z_B2, 6, op="cut")
-    poly(b, turned(rect(ARM-3.9, -2.85, ARM+4.1, 2.85), sh), Z_ARM-1, Z_NUT-Z_ARM+1, "cut")      # the nut slides here but cannot turn
-    poly(b, slot(pol(ARM-.6, sh), pol(ARM+.8, sh), 1.65), Z_ARM-1, 10, "cut")                     # moves for belt tension
-def elbow_spacers(b="Elbow foot", b2="Elbow ring", e=(0, 0), e2=None):
-    cyl(b, 7, Z_TOP, .5, e, "new"); cyl(b, 4.6, Z_TOP+.4, Z_C1-Z_TOP-.4, e); cyl(b, 3.2, Z_TOP-1, 4, e, "cut")
-    ring(b2, 3.2, 4.6, Z_C1+4 if e2 is None else Z_TOP, Z_C2-Z_C1-4, e if e2 is None else e2)
+    fork_cuts(b, sh)
+def elbow_block(b="Elbow block", sh=0, x=ARM):
+    e = pol(x, sh); t = lambda p: turned([(x+u, v) for u, v in p], sh)
+    along(b, sh, x-B_IN, B_IN+B_OUT, rail(), "new")
+    for s in (-1, 1): poly(b, t([(B_OUT-3, s*12.5), (B_OUT+1, s*12.5), (B_OUT+1, s*10.2), (B_OUT, s*10.2)]), Z_ARM-1, ARM_T+2, "cut")      # corners, clear of the motor pulley
+    poly(b, bar(pol(x+B_OUT-1, sh), pol(x+18, sh), 6), Z_TAB, 1.8)      # tab for the shoulder sensor; needs support when printed
+    cyl(b, 7.6, Z_ARM-1, Z_HEAD+.5-Z_ARM+1, e, "cut"); cyl(b, 3.2, Z_ARM-1, 10, e, "cut")      # screw head and washer from below; the hole is snug
+    for s in (-1, 1):
+        q = t([(-B_IN-1, s*Y_T)])[0]
+        bore(b, 3.4, B_IN+B_OUT+2, q, Z_T, pol(1, sh))
+        along(b, sh, x+B_OUT-2, 4, [(s*Y_T+u, Z_T+v) for u, v in arc(3.15, 0, 180)+[(-3.15, Z_ARM-1-Z_T), (3.15, Z_ARM-1-Z_T)]], "cut")      # head recess, open below
+        poly(b, t(rect(-11.2, s*Y_T-2.85, -8.4, s*Y_T+2.85)), Z_ARM-1, Z_T+3.3-Z_ARM+1, "cut")       # nut drops in from below
+def rail_test(b="Rail test"):                # short copy of the rails: slide the real elbow block in
+    fork(b, 0, 19, "new"); fork_cuts(b, 0)
 def upper_arm(b="Upper arm", e=(0, 0), d=0):
     m = (e[0]+pol(ARM, d)[0], e[1]+pol(ARM, d)[1])
     cyl(b, 17, Z_UP, UP_T, e, "new"); poly(b, bar(e, m, 16), Z_UP, UP_T); cyl(b, MAG_D+3.2, Z_UP, UP_T, m)
-    pulley(b, 20, Z_D, Z_UP-Z_D+.3, e, phase=d)
-    p = B_ELBOW[1]+POCKET
-    cyl(b, p, Z_D-1, Z_C1+4-Z_D+1, e, "cut"); cyl(b, 6.8, Z_D-1, 16, e, "cut"); cyl(b, p, Z_C2, 9, e, "cut")
+    pulley(b, 20, Z_D+.4, Z_UP-Z_D-.1, e, phase=d)
+    cyl(b, 7.1, Z_D-1, 16, e, "cut"); cyl(b, B_ELBOW[1]+POCKET, Z_C1, 14, e, "cut")      # both bearings go in from above, onto a lip
+    cyl(b, 10, Z_C2+4, 9, e, "cut")                                                      # room for the nut and its tool
     cyl(b, MAG_D, Z_UP-1, MAG_POCKET+1, m, "cut")                   # opens downwards, 0.4 mm skin on top
     return m
 def bearing_test(b="Bearing test"):          # each bearing must push in by hand; the two big ones also fit over a stub
@@ -216,6 +240,7 @@ def test():
         if i: cyl(q, 1.4, -1, 1.7, (x+7.3, -24), "cut")
 
 # ================= bought parts =================
+STEEL = ["Elbow screw", "Washer low", "Washer high", "Elbow nut low", "Elbow nut high", "Tension screw left", "Tension screw right", "Tension nut left", "Tension nut right"]
 def motor(name, d, r, face):
     c = pol(r+8, d); s = pol(r, d)
     cyl(name, 28, face-19, 19, c, "new"); poly(name, turned(rect(r+8+10, -8.7, r+8+17, 8.7), d), face-17.2, 17.2)
@@ -228,11 +253,18 @@ def sensor(name, d, r, zc):
     for z in (zc-11, zc+5): poly(name, turned(rect(r-18, 0, r-1.5, 8), d), z, 6)
 def assembly(sh, el):
     e = pol(ARM, sh)
-    shell(); tray(); sleeve(); gear_spacer(); elbow_drive(ph=sh+el); lower_arm(sh=sh); elbow_spacers(e=e); m = upper_arm(e=e, d=sh+el)
+    shell(); tray(); sleeve(); gear_spacer(); elbow_drive(ph=sh+el); lower_arm(sh=sh); elbow_block(sh=sh); m = upper_arm(e=e, d=sh+el)
     for q, (d0, d1, h), z, at in (("Bearing 6702 low", B_POST, Z_A1, (0, 0)), ("Bearing 6702 high", B_POST, Z_A2, (0, 0)), ("Bearing 6705 low", B_ARM, Z_B1, (0, 0)),
                                   ("Bearing 6705 high", B_ARM, Z_B2, (0, 0)), ("Bearing 693 low", B_ELBOW, Z_C1, e), ("Bearing 693 high", B_ELBOW, Z_C2, e)): ring(q, d0, d1, z, h, at)
-    cyl("Elbow screw", 3, Z_C2+4-16, 16, e, "new"); cyl("Elbow screw", 5.5, Z_C2+4, 3, e)
-    poly("Elbow nut", [(e[0]+x, e[1]+y) for x, y in (pol(5.5/math.sqrt(3), sh+60*k) for k in range(6))], Z_NUT-2.4, 2.4, "new"); cyl("Elbow nut", 3, Z_NUT-4, 6, e, "cut")
+    cyl("Elbow screw", 3, Z_HEAD, 16, e, "new"); cyl("Elbow screw", 5.7, Z_HEAD-1.65, 1.65, e)
+    hexa = lambda q, z: (poly(q, [(e[0]+x, e[1]+y) for x, y in (pol(5.5/math.sqrt(3), sh+60*k) for k in range(6))], z, 2.4, "new"), cyl(q, 3, z-1, 5, e, "cut"))
+    ring("Washer low", 3, 7, Z_HEAD, .5, e); ring("Washer high", 3, 7, Z_TOP, .5, e); hexa("Elbow nut low", Z_TOP+.5); hexa("Elbow nut high", Z_C2+4)
+    for s, q in ((-1, "right"), (1, "left")):
+        o = turned([(X_TIP, s*Y_T)], sh)[0]; h = turned([(X_TIP+25, s*Y_T)], sh)[0]
+        for k, (dia, l, at) in enumerate(((3, 25, o), (5.7, 1.65, h))):
+            p = dict(diameter=dia, height=l, base=[round(at[0], 4), round(at[1], 4), Z_T], axis=[*[round(v, 6) for v in pol(1, sh)], 0], operation="join" if k else "new"); p.update({"targets": [f"Tension screw {q}"]} if k else {"body_name": f"Tension screw {q}"}); add("solid.cylinder", **p)
+        along(f"Tension nut {q}", sh, ARM-10.8, 2.4, [(s*Y_T+x, Z_T+y) for x, y in (pol(5.5/math.sqrt(3), 90+60*k) for k in range(6))], "new")
+        bore(f"Tension nut {q}", 3, 6, turned([(ARM-13, s*Y_T)], sh)[0], Z_T, pol(1, sh))
     motor("Motor shoulder", 0, M1, FACE1); motor("Motor elbow", 180, M2, FACE2)
     belt("Belt 200", (0, 0), 60, pol(M1, 0), 20, Z_SH+1.5); belt("Belt 158", (0, 0), 60, pol(M2, 180), 20, Z_EL+1.5); belt("Belt 122", (0, 0), 20, e, 20, Z_D+.5)
     cyl("Magnet", 15, Z_UP+.2, 4.5, m, "new")
@@ -249,7 +281,7 @@ def assembly(sh, el):
     q = "Power jack"; ax = [round(v, 5) for v in pol(1, SOCK)]+[0]
     for k, (dia, r0, l) in enumerate(((9.5, 83.1, 14.5), (10.7, 87.4, 10.2), (12.5, 97.6, 2), (14.5, 93.2, 1), (16.2, 90.6, 2.5), (5, 73, 10.5))):      # body, thread, rim, washer, nut, wires
         p = dict(diameter=dia, height=l, base=[*[round(v, 4) for v in pol(r0, SOCK)], SOCK_Z], axis=ax, operation="join" if k else "new"); p.update({"targets": [q]} if k else {"body_name": q}); add("solid.cylinder", **p)
-    col = {"Shell": "#d8d2c4", "Tray": "#e8d5a8", "Elbow drive": "#2f8f83", "Lower arm": "#d9713c", "Upper arm": "#3d6fb6", "Sleeve": "#eeeeee", "Gear spacer": "#eeeeee", "Elbow foot": "#eeeeee", "Elbow ring": "#eeeeee", "Elbow screw": "#9aa3ad", "Elbow nut": "#9aa3ad",
+    col = {"Shell": "#d8d2c4", "Tray": "#e8d5a8", "Elbow drive": "#2f8f83", "Lower arm": "#d9713c", "Upper arm": "#3d6fb6", "Sleeve": "#eeeeee", "Gear spacer": "#eeeeee", "Elbow block": "#e8a33d", **{k: "#9aa3ad" for k in STEEL},
            **{f"Bearing {k}": "#b9c2cc" for k in ("6702 low", "6702 high", "6705 low", "6705 high", "693 low", "693 high")},
            "Magnet": "#c02020", "Ball": "#b0b0b0", "ESP32": "#303540", "Driver 1": "#2d7d46", "Driver 2": "#2d7d46", "Sensor shoulder": "#252525", "Sensor elbow": "#252525",
            "Motor shoulder": "#8a97a5", "Motor elbow": "#8a97a5", "Motor shoulder pulley": "#c8c8c8", "Motor elbow pulley": "#c8c8c8", "Belt 200": "#111111", "Belt 158": "#111111", "Belt 122": "#111111", "Power jack": "#202020"}
@@ -261,7 +293,7 @@ def moving():
     assembly(0, 0)
     comps = {"Frame": ["Shell", "Tray", "Motor shoulder", "Motor elbow", "Belt 200", "Belt 158", "Sensor shoulder", "Sensor elbow", "ESP32", "Driver 1", "Driver 2", "Power jack", "Sleeve", "Gear spacer", "Bearing 6702 low", "Bearing 6702 high"],
              "Motor 1 wheel": ["Motor shoulder pulley"], "Motor 2 wheel": ["Motor elbow pulley"], "Centre drive": ["Elbow drive", "Bearing 6705 low", "Bearing 6705 high"],
-             "Arm 1": ["Lower arm", "Belt 122", "Elbow nut", "Elbow foot"], "Elbow axle": ["Elbow screw", "Elbow ring", "Bearing 693 low", "Bearing 693 high"], "Arm 2": ["Upper arm", "Magnet", "Ball"]}
+             "Arm 1": ["Lower arm", "Elbow block", "Belt 122", *STEEL], "Elbow axle": ["Bearing 693 low", "Bearing 693 high"], "Arm 2": ["Upper arm", "Magnet", "Ball"]}
     for c, bodies in comps.items():
         add("component.create", name=c, parent="root", activate=False); add("component.move_bodies", bodies=bodies, component=c)
     add("occurrence.ground", occurrence="Frame:1", grounded=True)
@@ -294,5 +326,5 @@ if __name__ == "__main__":
         PLAIN = "--plain" in a; assembly(float(a[2]), float(a[3])); out = a[4]; add("inspect.interference")
     elif a[1] == "moving": moving(); out = a[2]
     else:
-        FLIP = {"lower_arm": Z_TOP, "upper_arm": Z_UP+UP_T}.get(a[2]); globals()[a[2]](**({"e2": (12, 0)} if a[2] == "elbow_spacers" else {})); out = a[3]
+        FLIP = {"lower_arm": Z_TOP, "elbow_block": Z_TOP, "rail_test": Z_TOP, "upper_arm": Z_UP+UP_T}.get(a[2]); globals()[a[2]](); out = a[3]
     json.dump(dict(commands=cmds), open(out, "w"))

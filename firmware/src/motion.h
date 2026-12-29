@@ -25,7 +25,10 @@ void home();                       // find both sensors, then go to the centre
 void clear();                      // wipe the sand with a spiral
 void draw(const String& name);     // homes first if needed
 void jog(int motor, float degrees);// turn one arm, also works before homing
-void stretch();                    // both arms straight along +x, to check the calibration
+// Calibration: `pose` turns both arms to an angle against the table. `nudge` turns one arm a little
+// and says "this is where you already thought you were", so the correction is saved with every nudge.
+bool pose(float angle1, float angle2, bool homeFirst);  // false while the table does something else
+bool nudge(int motor, float degrees);                   // the same, or while the home position is unknown
 void stop();
 void pause(bool on);
 

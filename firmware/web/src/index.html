@@ -63,6 +63,11 @@
 <main id="table" hidden>
   <header><h1>Sandroid</h1><span id="online" role="status"></span></header>
 
+  <div class="notice" id="uncalibrated" hidden>
+    <p><b>Calibrate the arms first.</b> Until then, drawings will be bent and off centre. It takes a few minutes.</p>
+    <a class="button primary" href="/calibrate">Calibrate the arms</a>
+  </div>
+
   <div class="sand"><canvas id="live" role="img" aria-label="The table seen from above"></canvas><i id="ball" hidden></i></div>
 
   <section class="now">
@@ -102,22 +107,8 @@
     </details>
     <details id="motor-settings">
       <summary>Motors and calibration</summary>
-      <h3>1. Turn each arm</h3>
-      <p>Seen from above, + must turn the arm counter-clockwise. If it goes the other way, switch on “Reversed”.</p>
-      <div class="arm"><b>Lower arm</b><button data-jog="1,-15">−15°</button><button data-jog="1,15">+15°</button>
-        <label class="check"><input type="checkbox" data-setting="reverse1"> Reversed</label></div>
-      <div class="arm"><b>Upper arm</b><button data-jog="2,-15">−15°</button><button data-jog="2,15">+15°</button>
-        <label class="check"><input type="checkbox" data-setting="reverse2"> Reversed</label></div>
-      <h3>2. Check the sensors</h3>
-      <p>Put a piece of paper into each sensor. Its value must change.</p>
-      <p class="sensors">Shoulder <b id="sensor1"></b> Elbow <b id="sensor2"></b></p>
-      <h3>3. Check the home position</h3>
-      <p>Tap the button. Both arms must end in one straight line, pointing to the right when the USB sockets face you. If an arm stops too far counter-clockwise, enter by how many degrees. If it stops too early, use a minus.</p>
-      <button id="stretch">Stretch the arms</button>
-      <div class="pair">
-        <label>Lower arm ° <input type="number" inputmode="text" step="0.5" min="-180" max="180" data-setting="offset1"></label>
-        <label>Upper arm ° <input type="number" inputmode="text" step="0.5" min="-180" max="180" data-setting="offset2"></label>
-      </div>
+      <p>Do this once before the first drawing, and again if drawings look bent.</p>
+      <a class="button" href="/calibrate">Calibrate the arms</a>
       <h3>Fine tuning</h3>
       <p>Play is how far a motor turns before its arm follows, when it changes direction. Start with 0. If the motors hum and don't move, lower the motor speed.</p>
       <div class="pair">

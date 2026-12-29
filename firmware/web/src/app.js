@@ -40,8 +40,6 @@ function showStatus() {
   show($('ball'), s.homed)
   $('ball').style.left = place(s.x) + '%'
   $('ball').style.top = place(-s.y) + '%'
-  $('sensor1').textContent = s.sensor1 ? '1' : '0'
-  $('sensor2').textContent = s.sensor2 ? '1' : '0'
   $('version').textContent = `Version ${s.version}, running from slot ${s.slot}.`
   $('wifi-info').textContent = s.setup ? 'Not connected to a home network.' : `${s.host}.local · ${s.ip}`
   $('forget').textContent = s.setup ? 'Set up Wi-Fi' : 'Change Wi-Fi'
@@ -80,17 +78,14 @@ async function poll() {
 }
 
 const refresh = async () => { status = await get('status'); showStatus(); showLive() }
-for (const [id, path] of [['home', 'home'], ['clear', 'clear'], ['stretch', 'stretch'], ['stop', 'stop']])
+for (const [id, path] of [['home', 'home'], ['clear', 'clear'], ['stop', 'stop']])
   act($(id), async () => { await post(path); await sleep(200); await refresh() })
 act($('pause'), async () => { await post('pause', { on: status.state === 'paused' ? 0 : 1 }); await refresh() })
-document.querySelectorAll('[data-jog]').forEach(b => act(b, () => {
-  const [motor, degrees] = b.dataset.jog.split(',')
-  return post('jog', { motor, degrees })
-}))
 
 // ---------- settings ----------
 
 function showSettings() {
+  show($('uncalibrated'), settings.calibrated === false)
   $('speed').value = settings.speed
   $('speed-value').textContent = `${settings.speed} mm/s`
   document.querySelectorAll('[data-setting]').forEach(i => {

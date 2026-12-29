@@ -1,5 +1,5 @@
 export const $ = id => document.getElementById(id)
-export const show = (el, on = true) => { el.hidden = !on }
+export const show = (el, on = true) => { el.toggleAttribute('hidden', !on) }      // pictures have no .hidden
 export const sleep = ms => new Promise(r => setTimeout(r, ms))
 export const kb = bytes => bytes < 1024 * 1000 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`
 export function duration(seconds) {

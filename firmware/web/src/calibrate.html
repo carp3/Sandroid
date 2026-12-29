@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1815" media="(prefers-color-scheme: dark)">
+<title>Sandroid calibration</title>
+<link rel="stylesheet" href="calibrate.css">
+</head>
+<body>
+<main id="calibrate">
+  <header><a class="back" href="/">‹ Table</a><span id="online" role="status"></span></header>
+  <ol id="dots" aria-hidden="true"></ol>
+  <h1 id="title" tabindex="-1"></h1>
+  <!-- Seen from above, millimetres, USB socket at the bottom. The arms point to the right at 0 degrees. -->
+  <svg id="picture" viewBox="-104 -104 208 214" role="img" aria-labelledby="title">
+    <circle class="shell" r="97"/>
+    <g id="pillars"></g>
+    <g class="usb"><rect x="-8" y="86" width="16" height="15" rx="2.5"/><text x="12" y="110">USB</text></g>
+    <path id="guide" d="M0 0H93"/>
+    <g id="lower"><circle r="20"/><path d="M0 0H41"/><circle class="gear" r="9"/>
+      <g transform="translate(41)"><g id="upper"><path d="M0 0H41"/><circle class="magnet" cx="41" r="6"/></g><circle class="pin" r="2.5"/></g></g>
+    <g id="turns"><path d="M-30 -52A60 60 0 0 0 -60 0"/><path d="M-66 -9l6 10l7 -9"/></g>
+    <g id="sides"><path d="M-30 0H-46m7 -6l-7 6l7 6"/><path d="M30 0H46m-7 -6l7 6l-7 6"/></g>
+  </svg>
+  <p id="text"></p>
+  <div id="directions" hidden>
+    <div class="arm"><b>Lower arm</b><button data-turn="1">↺ Turn it</button><button data-swap="1">Wrong way</button></div>
+    <div class="arm"><b>Upper arm</b><button data-turn="2">↺ Turn it</button><button data-swap="2">Wrong way</button></div>
+  </div>
+  <div id="nudge" hidden>
+    <div class="row"><button id="left" aria-label="Move the tip left">◀ Left</button><button id="right" aria-label="Move the tip right">Right ▶</button></div>
+    <div class="pick" role="radiogroup" aria-label="How far per tap">
+      <label><input type="radio" name="far" value="0.5"><span>Tiny</span></label><label><input type="radio" name="far" value="2" checked><span>Small</span></label><label><input type="radio" name="far" value="15"><span>Big</span></label></div>
+  </div>
+  <p class="hint" id="tip"></p>
+  <button class="link" id="undo" hidden>Undo all changes</button>
+  <footer>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="row"><button id="back">Back</button><button id="stop" hidden>Stop</button><button id="next" class="primary"></button></div>
+  </footer>
+</main>
+<script type="module" src="calibrate.js"></script>
+</body>
+</html>

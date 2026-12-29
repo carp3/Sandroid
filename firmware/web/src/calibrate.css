@@ -1,0 +1,47 @@
+@import "motors.css";
+#calibrate { padding-bottom: 0; }
+#calibrate header { min-height: 44px; }
+#calibrate h1 { font-size: 22px; margin: 4px 0; outline: 0; }
+#calibrate p { margin: 4px 0; }
+#text { color: var(--text); }
+#dots { display: flex; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+#dots li { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+#dots .on { background: var(--accent); }
+
+#picture { display: block; width: 100%; max-height: 38vh; max-height: 38svh; margin: 4px auto 8px; }
+#picture * { vector-effect: none; }
+.shell { fill: var(--card); stroke: var(--line); stroke-width: 4; }
+#pillars rect { fill: var(--soft); opacity: .45; }
+#pillars .target { fill: var(--good); opacity: 1; }
+#pillars circle { fill: none; stroke: var(--good); stroke-width: 2; animation: ring 1.6s ease-out infinite; }
+@keyframes ring { from { r: 5px; opacity: 1; } to { r: 15px; opacity: 0; } }
+.usb rect { fill: var(--text); }
+.usb text { font: 600 9px system-ui, sans-serif; fill: var(--text); }
+#guide { stroke: var(--good); stroke-width: 1.6; stroke-dasharray: 4 4; }
+#lower, #upper { transition: transform 1s ease-in-out; }
+#lower > path, #upper > path { fill: none; stroke: currentColor; stroke-width: 15; stroke-linecap: round; }
+#lower { color: #d9713c; }
+#lower > circle:first-child { fill: currentColor; }
+#upper { color: #3d6fb6; }
+#lower, #upper > path { stroke-opacity: 1; }
+.faded { opacity: .35; }
+.magnet { fill: #c02020; }
+.pin { fill: #fff; }
+.gear { fill: #2f8f83; }
+#turns, #sides { fill: none; stroke: var(--text); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.orange { color: #c25a25; } .blue { color: #3d6fb6; }
+@media (prefers-color-scheme: dark) { .orange { color: #f09a6b; } .blue { color: #8fb4ea; } }
+
+#nudge .row { margin: 8px 0; }
+#nudge .row button { min-height: 60px; font-size: 18px; }
+#directions .arm { flex-wrap: nowrap; }
+#directions .arm b { flex: 0 0 88px; }
+#directions .arm button { flex: 1; padding: 0 6px; }
+#calibrate footer {
+  position: sticky; bottom: 0; margin-top: 12px; background: var(--bg); border-top: 1px solid var(--line);
+  padding: 8px 0 calc(12px + env(safe-area-inset-bottom));
+}
+#calibrate footer .row { margin-top: 0; }
+#online.busy::before { background: var(--accent); }
+#stop { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+@media (prefers-reduced-motion: reduce) { #lower, #upper { transition: none; } #pillars circle { animation: none; r: 9px; } }

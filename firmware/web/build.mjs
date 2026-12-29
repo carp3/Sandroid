@@ -1,4 +1,4 @@
-// Packs each page in src/ into one minified, compressed file: dist/index.html.gz and dist/motors.html.gz.
+// Packs each page in src/ into one minified, compressed file: dist/<name>.html.gz.
 // The design editor lives in ../editor and becomes dist/editor.html.gz.
 import { build } from 'esbuild'
 import zopfli from '@gfx/zopfli'
@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 
 const here = new URL('.', import.meta.url).pathname
-const pages = { index: ['app.js', 'style.css'], motors: ['motors.js', 'motors.css'] }
+const pages = { index: ['app.js', 'style.css'], motors: ['motors.js', 'motors.css'], calibrate: ['calibrate.js', 'calibrate.css'] }
 
 export async function bundle(page = 'index') {
   const [script, style] = pages[page]
