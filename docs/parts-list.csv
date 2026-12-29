@@ -1,71 +1,71 @@
-﻿Group,Pieces,Part,Check when buying
-Movement,2,"Stepper motor 28BYJ-48, 5 V, with ULN2003 driver board","The 5 V version, not 12 V. Often sold together in packs of 5"
-Movement,2,"GT2 pulley, 20 teeth, 5 mm hole, for 6 mm belt",With 2 grub screws each
-Movement,1,"Closed GT2 belt, 6 mm wide, 122 mm long","2 mm tooth spacing (2GT). Belt kits often have several lengths, so check that all three are in it"
-Movement,1,"Closed GT2 belt, 6 mm wide, 158 mm long",2 mm tooth spacing (2GT)
-Movement,1,"Closed GT2 belt, 6 mm wide, 200 mm long",2 mm tooth spacing (2GT)
-Movement,2,"Ball bearing 6702ZZ, 15 × 21 × 4 mm",Central gear
-Movement,2,"Ball bearing 6705ZZ, 25 × 32 × 4 mm",Lower arm
-Movement,2,"Ball bearing 693ZZ, 3 × 8 × 4 mm",Upper arm. Must be 4 mm high
-Movement,1,"Neodymium magnet, round, 15 × 4.5 mm",Not higher than 4.5 mm
-Movement,1,"Steel ball, 8 mm","Chrome steel (100Cr6, AISI 52100). Stainless steel 304 is hardly magnetic"
-Electronics,1,"ESP32 board, NodeMCU-32S style, 38 pins, 4 MB","Up to 29 mm wide and 53 mm long, with soldered pins"
-Electronics,2,Slot sensor with LM393 chip,"Works with 3.3 V, two screw holes 15 mm apart. Makers differ, so expect to adjust them"
-Electronics,1,"Barrel jack for a panel, 5.5 × 2.1 mm","Thread about 11 mm wide, with washer and nut"
-Electronics,1,"Power supply 5 V, 2 A or more, 5.5 × 2.1 mm plug",+ in the centre. Never 12 V: it destroys the electronics
-Electronics,1,USB data cable for your ESP32 board,Must carry data. Many charging cables don't
-Power board,1,"Perfboard, 2.54 mm holes, at least 18 × 10 holes",You cut it to about 46 × 26 mm
-Power board,5,"Screw terminal, 2-way, 5.08 mm spacing","2 for 5 V, 3 for ground"
-Power board,1,"Screw terminal, 3-way, 5.08 mm spacing",For 3.3 V
-Power board,1,"Capacitor 470 µF, 10 V or more","Up to 8 mm wide. Optional, but useful"
-Power board,1,"Bare or tinned copper wire, about 0.8 mm, short piece",For the lines on the solder side
-Power board,1,Insulating pad or tape,Covers the solder side
-Wire and plugs,0.4 m,"Wire 0.5 mm² or thicker, red and black","Wires 1 and 2, from the jack"
-Wire and plugs,0.8 m,"Wire 0.34 mm² (22 AWG), red",5 V
-Wire and plugs,1.2 m,"Wire 0.34 mm² (22 AWG), black","Ground, also for the sensors"
-Wire and plugs,0.5 m,"Wire 0.25 mm² (24 AWG), orange",3.3 V
-Wire and plugs,0.5 m,"Wire 0.25 mm² (24 AWG), green",Sensor signals
-Wire and plugs,0.8 m,"Wire 0.25 mm² (24 AWG), blue",Motor signals
-Wire and plugs,31,Female Dupont contact,Take some spares
-Wire and plugs,12,Dupont housing,"3 × 1-pin, 3 × 2-pin, 2 × 3-pin, 4 × 4-pin"
-Wire and plugs,2,"Heat-shrink tube, short piece",For the two wires on the jack
-Screws and small parts,4,M3×8 screw,Sensors
-Screws and small parts,4,M3×10 screw,Motors
-Screws and small parts,1,M3×16 screw,Elbow. The head must fit into a 7.6 mm hole
-Screws and small parts,2,"M3×25 screw, button head (ISO 7380)","Small belt. The head must not be higher than 1.7 mm, or it hits a motor pulley"
-Screws and small parts,12,"M3 nut, 5.5 mm wide (DIN 934)","4 sensors, 4 motors, 4 elbow"
-Screws and small parts,4,"M3 washer, 9 mm wide (DIN 9021)",Motors
-Screws and small parts,2,"M3 washer, 7 mm wide or less (DIN 125)",Elbow. 9 mm washers don't fit there
-Screws and small parts,6,"Cable tie, 100 × 2.5 mm","2 for the drivers, 4 for the wires"
-Sand and filament,130 g,"Fine dry sand, 0.1 to 0.3 mm","Chinchilla sand or quartz sand. Coarser sand gives rough lines. Rinse it, dry it completely and don't breathe in the dust"
-Sand and filament,300 g,PLA+ or PETG filament,For all parts and test pieces. Less with low infill
-Use if you have it,1,"Thin, smooth plastic sheet, 0.2 to 0.3 mm, cut to a 188 mm circle",Under the sand. The ball rolls more smoothly
-Use if you have it,a drop,Nail varnish,Keeps the elbow nut from coming loose
-Use if you have it,a little,Sticky tape and glue,"If the tray turns, or the magnet is loose in its pocket"
-Tools,1,Screwdriver for the M3 screws,
-Tools,1,Hex keys for the elbow screws and the grub screws,
-Tools,1,"Slim 5.5 mm nut driver, or thin pliers",
-Tools,1,Soldering iron and solder,
-Tools,1,Crimping tool for Dupont contacts. Or buy ready-made female Dupont wires and shorten them,
-Tools,1,Multimeter,
-Tools,1,Scissors or side cutter,
-Packs on amazon.de,1,Motors with driver boards,https://www.amazon.de/dp/B07VRCZNTF
-Packs on amazon.de,1,GT2 pulleys,https://www.amazon.de/dp/B0B8GYS5B6
-Packs on amazon.de,1,"Belt kit, must include 122, 158 and 200 mm",https://www.amazon.de/dp/B0DZ6TKM8Z
-Packs on amazon.de,1,Bearings 6702ZZ,https://www.amazon.de/dp/B07S4N8G53
-Packs on amazon.de,1,Bearings 6705ZZ,https://www.amazon.de/dp/B0GGV5MJH6
-Packs on amazon.de,1,Bearings 693ZZ,https://www.amazon.de/dp/B0DSC94LST
-Packs on amazon.de,1,Magnets,https://www.amazon.de/dp/B0B9WS9ZPK
-Packs on amazon.de,1,Steel balls,https://www.amazon.de/dp/B0822KX68T
-Packs on amazon.de,1,ESP32 board,https://www.amazon.de/dp/B0CQSXW4QG
-Packs on amazon.de,1,Slot sensors,https://www.amazon.de/dp/B07Z4R641K
-Packs on amazon.de,1,Barrel jack,https://www.amazon.de/dp/B0836N82PR
-Packs on amazon.de,1,5 V power supply,https://www.amazon.de/dp/B0BYS9Y2B6
-Packs on amazon.de,1,Perfboard,https://www.amazon.de/dp/B0C4T8PF9P
-Packs on amazon.de,1,"Screw terminals, 2-way and 3-way",https://www.amazon.de/dp/B0HKW668WX
-Packs on amazon.de,1,Capacitor,https://www.amazon.de/dp/B07X1LKQ62
-Packs on amazon.de,1,Dupont contacts and housings,https://www.amazon.de/dp/B0C8N8JBDC
-Packs on amazon.de,1,Wire,https://www.amazon.de/dp/B0D3LQGGMX
-Packs on amazon.de,1,"M3 screws, nuts and washers",https://www.amazon.de/dp/B0DHCFG1RN
-Packs on amazon.de,1,"M3 washers, 9 mm wide",https://www.amazon.de/dp/B091BQ9V2Z
-Packs on amazon.de,1,Sand,https://www.amazon.de/dp/B001MZWT5G
+﻿Group,Pieces,Part,Check when buying,Search text,amazon.de
+Movement,2,"Stepper motor 28BYJ-48, 5 V, with ULN2003 driver board","The 5 V version, not 12 V. Often sold together in packs of 5",,
+Movement,2,"GT2 pulley, 20 teeth, 5 mm hole, for 6 mm belt",With 2 grub screws each,,
+Movement,1,"Closed GT2 belt, 6 mm wide, 122 mm long","2 mm tooth spacing (2GT). Belt kits often have several lengths, so check that all three are in it",,
+Movement,1,"Closed GT2 belt, 6 mm wide, 158 mm long",2 mm tooth spacing (2GT),,
+Movement,1,"Closed GT2 belt, 6 mm wide, 200 mm long",2 mm tooth spacing (2GT),,
+Movement,2,"Ball bearing 6702ZZ, 15 × 21 × 4 mm",Central gear,,
+Movement,2,"Ball bearing 6705ZZ, 25 × 32 × 4 mm",Lower arm,,
+Movement,2,"Ball bearing 693ZZ, 3 × 8 × 4 mm",Upper arm. Must be 4 mm high,,
+Movement,1,"Neodymium magnet, round, 15 × 4.5 mm",Not higher than 4.5 mm,,
+Movement,1,"Steel ball, 8 mm","Chrome steel (100Cr6, AISI 52100). Stainless steel 304 is hardly magnetic",,
+Electronics,1,"ESP32 board, NodeMCU-32S style, 38 pins, 4 MB","Up to 29 mm wide and 53 mm long, with soldered pins",,
+Electronics,2,Slot sensor with LM393 chip,"Works with 3.3 V, two screw holes 15 mm apart. Makers differ, so expect to adjust them",,
+Electronics,1,"Barrel jack for a panel, 5.5 × 2.1 mm","Thread about 11 mm wide, with washer and nut",,
+Electronics,1,"Power supply 5 V, 2 A or more, 5.5 × 2.1 mm plug",+ in the centre. Never 12 V: it destroys the electronics,,
+Electronics,1,USB data cable for your ESP32 board,Must carry data. Many charging cables don't,,
+Power board,1,"Perfboard, 2.54 mm holes, at least 18 × 10 holes",You cut it to about 46 × 26 mm,,
+Power board,5,"Screw terminal, 2-way, 5.08 mm spacing","2 for 5 V, 3 for ground",,
+Power board,1,"Screw terminal, 3-way, 5.08 mm spacing",For 3.3 V,,
+Power board,1,"Capacitor 470 µF, 10 V or more","Up to 8 mm wide. Optional, but useful",,
+Power board,1,"Bare or tinned copper wire, about 0.8 mm, short piece",For the lines on the solder side,,
+Power board,1,Insulating pad or tape,Covers the solder side,,
+Wire and plugs,0.4 m,"Wire 0.5 mm² or thicker, red and black","Wires 1 and 2, from the jack",,
+Wire and plugs,0.8 m,"Wire 0.34 mm² (22 AWG), red",5 V,,
+Wire and plugs,1.2 m,"Wire 0.34 mm² (22 AWG), black","Ground, also for the sensors",,
+Wire and plugs,0.5 m,"Wire 0.25 mm² (24 AWG), orange",3.3 V,,
+Wire and plugs,0.5 m,"Wire 0.25 mm² (24 AWG), green",Sensor signals,,
+Wire and plugs,0.8 m,"Wire 0.25 mm² (24 AWG), blue",Motor signals,,
+Wire and plugs,31,Female Dupont contact,Take some spares,,
+Wire and plugs,12,Dupont housing,"3 × 1-pin, 3 × 2-pin, 2 × 3-pin, 4 × 4-pin",,
+Wire and plugs,2,"Heat-shrink tube, short piece",For the two wires on the jack,,
+Screws and small parts,4,M3×8 screw,Sensors,,
+Screws and small parts,4,M3×10 screw,Motors,,
+Screws and small parts,1,M3×16 screw,Elbow. The head must fit into a 7.6 mm hole,,
+Screws and small parts,2,"M3×25 screw, button head (ISO 7380)","Small belt. The head must not be higher than 1.7 mm, or it hits a motor pulley",,
+Screws and small parts,12,"M3 nut, 5.5 mm wide (DIN 934)","4 sensors, 4 motors, 4 elbow",,
+Screws and small parts,4,"M3 washer, 9 mm wide (DIN 9021)",Motors,,
+Screws and small parts,2,"M3 washer, 7 mm wide or less (DIN 125)",Elbow. 9 mm washers don't fit there,,
+Screws and small parts,6,"Cable tie, 100 × 2.5 mm","2 for the drivers, 4 for the wires",,
+Sand and filament,130 g,"Fine dry sand, 0.1 to 0.3 mm","Chinchilla sand or quartz sand. Coarser sand gives rough lines. Rinse it, dry it completely and don't breathe in the dust",,
+Sand and filament,300 g,PLA+ or PETG filament,For all parts and test pieces. Less with low infill,,
+Use if you have it,1,"Thin, smooth plastic sheet, 0.2 to 0.3 mm, cut to a 188 mm circle",Under the sand. The ball rolls more smoothly,,
+Use if you have it,a drop,Nail varnish,Keeps the elbow nut from coming loose,,
+Use if you have it,a little,Sticky tape and glue,"If the tray turns, or the magnet is loose in its pocket",,
+Tools,1,Screwdriver for the M3 screws,,,
+Tools,1,Hex keys for the elbow screws and the grub screws,,,
+Tools,1,"Slim 5.5 mm nut driver, or thin pliers",,,
+Tools,1,Soldering iron and solder,,,
+Tools,1,Crimping tool for Dupont contacts. Or buy ready-made female Dupont wires and shorten them,,,
+Tools,1,Multimeter,,,
+Tools,1,Scissors or side cutter,,,
+Where to buy,1 pack,Motors with driver boards,Used in the original table. 5 motors with 5 boards,28BYJ-48 5V stepper motor ULN2003 driver board,https://www.amazon.de/dp/B07VRCZNTF
+Where to buy,1 pack,GT2 pulleys,Listing matches. Pack of 6,GT2 pulley 20 teeth 5mm bore 6mm belt,https://www.amazon.de/dp/B0B8GYS5B6
+Where to buy,1 pack,"Belt kit, must include 122, 158 and 200 mm","Listing matches. 8 belts, with all three lengths",GT2 closed loop belt set 6mm 110 112 122 158 200 280 300 400mm,https://www.amazon.de/dp/B0DZ6TKM8Z
+Where to buy,1 pack,Bearings 6702ZZ,Listing matches. Pack of 10,6702ZZ bearing 15x21x4mm,https://www.amazon.de/dp/B07S4N8G53
+Where to buy,1 pack,Bearings 6705ZZ,Checked on the product page,6705ZZ bearing 25x32x4mm,https://www.amazon.de/dp/B0GGV5MJH6
+Where to buy,1 pack,Bearings 693ZZ,Listing matches. Pack of 20,693ZZ bearing 3x8x4mm,https://www.amazon.de/dp/B0DSC94LST
+Where to buy,1 pack,Magnets,Used in the original table,round neodymium magnet 15x4.5mm,https://www.amazon.de/dp/B0B9WS9ZPK
+Where to buy,1 pack,Steel balls,Checked on the product page,8mm chrome steel ball AISI 52100,https://www.amazon.de/dp/B0822KX68T
+Where to buy,1 pack,ESP32 board,"Right type, 2 boards with USB-C. Check the width: 29 mm at most",ESP32 NodeMCU-32S 38 pin,https://www.amazon.de/dp/B0CQSXW4QG
+Where to buy,1 pack,Slot sensors,Used in the original table. Pack of 5,LM393 slot type optocoupler sensor module,https://www.amazon.de/dp/B07Z4R641K
+Where to buy,1 pack,Barrel jack,Right plug size. Check the thread: about 11 mm,5.5x2.1mm panel mount barrel jack,https://www.amazon.de/dp/B0836N82PR
+Where to buy,1 pack,5 V power supply,"Listing matches: 5 V, 3 A. Check that + is in the centre",5V 2A power supply 5.5x2.1mm center positive,https://www.amazon.de/dp/B0BYS9Y2B6
+Where to buy,1 pack,Perfboard,Right hole spacing. Kit with 12 boards,perfboard 2.54mm prototype PCB,https://www.amazon.de/dp/B0C4T8PF9P
+Where to buy,1 pack,"Screw terminals, 2-way and 3-way",Checked on the product page,PCB screw terminal 5.08mm 2 pin 3 pin,https://www.amazon.de/dp/B0HKW668WX
+Where to buy,1 pack,Capacitor,"Listing matches: 16 V, 8 × 12 mm. Pack of 10",470uF 16V capacitor 8x12mm,https://www.amazon.de/dp/B07X1LKQ62
+Where to buy,1 pack,Dupont contacts and housings,"Dupont and JST plugs, with a crimping tool. Check that 1, 2, 3 and 4-pin Dupont housings are included",Dupont connector kit 2.54mm female crimp,https://www.amazon.de/dp/B0C8N8JBDC
+Where to buy,1 pack,Wire,Checked on the product page,22 AWG stranded wire kit 6 colors,https://www.amazon.de/dp/B0D3LQGGMX
+Where to buy,1 pack,"M3 screws, nuts and washers",Checked on the product page,M3 button head screw set nuts washers 8 10 16 25mm,https://www.amazon.de/dp/B0DHCFG1RN
+Where to buy,1 pack,"M3 washers, 9 mm wide",Checked on the product page,M3 large washer 9mm DIN 9021,https://www.amazon.de/dp/B091BQ9V2Z
+Where to buy,1 pack,Sand,Used in the original table. 1 kg,chinchilla sand,https://www.amazon.de/dp/B001MZWT5G

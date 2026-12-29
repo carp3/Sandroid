@@ -1,6 +1,6 @@
 # Parts to buy
 
-Everything you need for one table, apart from the [printed parts](assembly-guide.md#printed-parts). For a spreadsheet, use [parts-list.csv](parts-list.csv). Links are under [Packs on Amazon](#packs-on-amazon).
+Everything you need for one table, apart from the [printed parts](assembly-guide.md#printed-parts). For a spreadsheet, use [parts-list.csv](parts-list.csv). Links are under [Where to buy](#where-to-buy).
 
 **Before you order:** most small parts are only sold in packs, so check what you already have. Compare the sizes too, because the printed parts are made to fit them.
 
@@ -82,34 +82,37 @@ Everything you need for one table, apart from the [printed parts](assembly-guide
 | a drop | Nail varnish | Keeps the elbow nut from coming loose |
 | a little | Sticky tape and glue | If the tray turns, or the magnet is loose in its pocket |
 
-## Packs on Amazon
+## Where to buy
 
-Most parts come in packs, so there is one link per pack. The links go to amazon.de. **In other countries,** copy the search words into your own Amazon or another shop.
+Most parts come in packs, so there is one line per pack.
 
-Products change, so **compare the sizes with the lists above before you order.** The last column shows what we know about each product. It was checked in December 2026, from search results and not on the product pages. These are normal links: nobody earns anything from them.
+- **In Germany:** use the amazon.de links.
+- **In other countries:** copy the search text into your own Amazon, eBay, AliExpress or a local shop. The product numbers in the links often don't exist in other countries.
 
-| Pack | amazon.de | Search words for other shops | Checked |
+Products change, so **compare the sizes with the lists above before you order.** We last checked the links in December 2026. These are normal links: nobody earns anything from them.
+
+| Pack | Search text for any country | Germany | Notes |
 |---|---|---|---|
-| Motors with driver boards | [Open](https://www.amazon.de/dp/B07VRCZNTF) | `28BYJ-48 5V ULN2003` | Used in the original table. 5 motors with 5 boards |
-| GT2 pulleys | [Open](https://www.amazon.de/dp/B0B8GYS5B6) | `GT2 pulley 20 teeth 5mm bore 6mm belt` | Listing matches. Pack of 6 |
-| Belt kit, must include 122, 158 and 200 mm | [Open](https://www.amazon.de/dp/B0DZ6TKM8Z) | `GT2 closed belt 6mm 122mm 158mm 200mm` | Listing matches. 8 belts, with all three lengths |
-| Bearings 6702ZZ | [Open](https://www.amazon.de/dp/B07S4N8G53) | `6702ZZ 15x21x4` | Listing matches. Pack of 10 |
-| Bearings 6705ZZ | [Open](https://www.amazon.de/dp/B0GGV5MJH6) | `6705ZZ 25x32x4` | **Not checked.** Compare every size yourself |
-| Bearings 693ZZ | [Open](https://www.amazon.de/dp/B0DSC94LST) | `693ZZ 3x8x4` | Listing matches. Pack of 20 |
-| Magnets | [Open](https://www.amazon.de/dp/B0B9WS9ZPK) | `neodymium magnet 15x4.5mm` | Used in the original table |
-| Steel balls | [Open](https://www.amazon.de/dp/B0822KX68T) | `8mm chrome steel ball AISI 52100` | **Not checked.** Compare every size yourself |
-| ESP32 board | [Open](https://www.amazon.de/dp/B0CQSXW4QG) | `NodeMCU-32S ESP32 38 pin` | Right type, 2 boards with USB-C. Check the width: 29 mm at most |
-| Slot sensors | [Open](https://www.amazon.de/dp/B07Z4R641K) | `LM393 slot sensor module` | Used in the original table. Pack of 5 |
-| Barrel jack | [Open](https://www.amazon.de/dp/B0836N82PR) | `5.5x2.1mm panel mount barrel jack` | Right plug size. Check the thread: about 11 mm |
-| 5 V power supply | [Open](https://www.amazon.de/dp/B0BYS9Y2B6) | `5V 2A power supply 5.5x2.1mm center positive` | Listing matches: 5 V, 3 A. Check that + is in the centre |
-| Perfboard | [Open](https://www.amazon.de/dp/B0C4T8PF9P) | `perfboard 2.54mm` | Right hole spacing. Kit with 12 boards |
-| Screw terminals, 2-way and 3-way | [Open](https://www.amazon.de/dp/B0HKW668WX) | `screw terminal 5.08mm 2 pin 3 pin` | **Not checked.** Compare every size yourself |
-| Capacitor | [Open](https://www.amazon.de/dp/B07X1LKQ62) | `470uF 10V capacitor` | Listing matches: 16 V, 8 × 12 mm. Pack of 10 |
-| Dupont contacts and housings | [Open](https://www.amazon.de/dp/B0C8N8JBDC) | `Dupont connector kit female` | Dupont and JST plugs, with a crimping tool. Check that 1, 2, 3 and 4-pin Dupont housings are included |
-| Wire | [Open](https://www.amazon.de/dp/B0D3LQGGMX) | `22 AWG wire set` | **Not checked.** Compare every size yourself |
-| M3 screws, nuts and washers | [Open](https://www.amazon.de/dp/B0DHCFG1RN) | `M3 button head screw set ISO 7380 8 10 16 25mm` | **Not checked.** Compare every size yourself |
-| M3 washers, 9 mm wide | [Open](https://www.amazon.de/dp/B091BQ9V2Z) | `M3 washer DIN 9021` | **Not checked.** Compare every size yourself |
-| Sand | [Open](https://www.amazon.de/dp/B001MZWT5G) | `chinchilla sand` | Used in the original table. 1 kg |
+| Motors with driver boards | `28BYJ-48 5V stepper motor ULN2003 driver board` | [amazon.de](https://www.amazon.de/dp/B07VRCZNTF) | Used in the original table. 5 motors with 5 boards |
+| GT2 pulleys | `GT2 pulley 20 teeth 5mm bore 6mm belt` | [amazon.de](https://www.amazon.de/dp/B0B8GYS5B6) | Listing matches. Pack of 6 |
+| Belt kit, must include 122, 158 and 200 mm | `GT2 closed loop belt set 6mm 110 112 122 158 200 280 300 400mm` | [amazon.de](https://www.amazon.de/dp/B0DZ6TKM8Z) | Listing matches. 8 belts, with all three lengths |
+| Bearings 6702ZZ | `6702ZZ bearing 15x21x4mm` | [amazon.de](https://www.amazon.de/dp/B07S4N8G53) | Listing matches. Pack of 10 |
+| Bearings 6705ZZ | `6705ZZ bearing 25x32x4mm` | [amazon.de](https://www.amazon.de/dp/B0GGV5MJH6) | Checked on the product page |
+| Bearings 693ZZ | `693ZZ bearing 3x8x4mm` | [amazon.de](https://www.amazon.de/dp/B0DSC94LST) | Listing matches. Pack of 20 |
+| Magnets | `round neodymium magnet 15x4.5mm` | [amazon.de](https://www.amazon.de/dp/B0B9WS9ZPK) | Used in the original table |
+| Steel balls | `8mm chrome steel ball AISI 52100` | [amazon.de](https://www.amazon.de/dp/B0822KX68T) | Checked on the product page |
+| ESP32 board | `ESP32 NodeMCU-32S 38 pin` | [amazon.de](https://www.amazon.de/dp/B0CQSXW4QG) | Right type, 2 boards with USB-C. Check the width: 29 mm at most |
+| Slot sensors | `LM393 slot type optocoupler sensor module` | [amazon.de](https://www.amazon.de/dp/B07Z4R641K) | Used in the original table. Pack of 5 |
+| Barrel jack | `5.5x2.1mm panel mount barrel jack` | [amazon.de](https://www.amazon.de/dp/B0836N82PR) | Right plug size. Check the thread: about 11 mm |
+| 5 V power supply | `5V 2A power supply 5.5x2.1mm center positive` | [amazon.de](https://www.amazon.de/dp/B0BYS9Y2B6) | Listing matches: 5 V, 3 A. Check that + is in the centre |
+| Perfboard | `perfboard 2.54mm prototype PCB` | [amazon.de](https://www.amazon.de/dp/B0C4T8PF9P) | Right hole spacing. Kit with 12 boards |
+| Screw terminals, 2-way and 3-way | `PCB screw terminal 5.08mm 2 pin 3 pin` | [amazon.de](https://www.amazon.de/dp/B0HKW668WX) | Checked on the product page |
+| Capacitor | `470uF 16V capacitor 8x12mm` | [amazon.de](https://www.amazon.de/dp/B07X1LKQ62) | Listing matches: 16 V, 8 × 12 mm. Pack of 10 |
+| Dupont contacts and housings | `Dupont connector kit 2.54mm female crimp` | [amazon.de](https://www.amazon.de/dp/B0C8N8JBDC) | Dupont and JST plugs, with a crimping tool. Check that 1, 2, 3 and 4-pin Dupont housings are included |
+| Wire | `22 AWG stranded wire kit 6 colors` | [amazon.de](https://www.amazon.de/dp/B0D3LQGGMX) | Checked on the product page |
+| M3 screws, nuts and washers | `M3 button head screw set nuts washers 8 10 16 25mm` | [amazon.de](https://www.amazon.de/dp/B0DHCFG1RN) | Checked on the product page |
+| M3 washers, 9 mm wide | `M3 large washer 9mm DIN 9021` | [amazon.de](https://www.amazon.de/dp/B091BQ9V2Z) | Checked on the product page |
+| Sand | `chinchilla sand` | [amazon.de](https://www.amazon.de/dp/B001MZWT5G) | Used in the original table. 1 kg |
 
 Not in these packs: cable ties, filament, a USB data cable and the short pieces of copper wire and heat-shrink tube.
 
