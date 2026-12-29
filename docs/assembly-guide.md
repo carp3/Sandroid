@@ -2,7 +2,7 @@
 
 ![The finished table](images/25b.jpg)
 
-Sandroid is a small 3D-printed table that draws in sand. Two motors under the tray move a magnet, and the magnet pulls a steel ball through the sand. It takes 25 steps, from the printed parts to the first drawing.
+Sandroid is a small 3D-printed table that draws in sand. Two motors under the tray move a magnet, and the magnet pulls a steel ball through the sand. It takes 25 steps, from the printed parts to the first drawing. You can also [watch the video](https://www.youtube.com/watch?v=zg--4g_q53Q).
 
 **Print the small test pieces first:** `bearing_test.stl`, `sleeves.stl` and `rail_test.stl` with the elbow block. Every printer is a little different, and these show whether the fits work before you print the big parts.
 

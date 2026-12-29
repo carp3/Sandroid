@@ -6,7 +6,7 @@
 |:---:|:---:|
 | ![Photo of the finished table: a steel ball draws a star in pale sand](docs/images/sandroid.jpg) | ![3D rendering of the open table: two arms, belts, motors and wiring](design/renders/inside.jpg) |
 
-**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Parts to buy](docs/parts-list.md)** · **[Download](https://github.com/carp3/Sandroid/releases/latest)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
+**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Video](https://www.youtube.com/watch?v=zg--4g_q53Q)** · **[Parts to buy](docs/parts-list.md)** · **[Download](https://github.com/carp3/Sandroid/releases/latest)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
 
 ## At a glance
 
@@ -61,6 +61,12 @@ The simulation shows the finished grooves, the moving arms and how long the draw
 8. **Add the tray, sand and ball,** and start your first drawing.
 
 > **Check your sensors before the first drawing.** Slot sensors differ from maker to maker, so yours may need adjusting. Open `http://sandroid.local/test` and turn each arm once around (360°). Its sensor must change to **blocked** when the tab passes and back to **free** afterwards. If it doesn't, move the sensor in its slots until the tab passes through the middle of the fork. If your sensor has a small adjusting screw, turn that too. Don't draw until both sensors work every time, because the table uses them to find its position.
+
+### Watch the video
+
+The whole build in 4 and a half minutes, from the first part to the first drawing. It also shows the firmware, Wi-Fi and calibration.
+
+<p align="center"><a href="https://www.youtube.com/watch?v=zg--4g_q53Q"><img src="docs/images/video.jpg" width="640" alt="Watch the assembly video on YouTube"></a></p>
 
 ## Good to know
 
