@@ -1,0 +1,20 @@
+# Keeps the text and the assembly guide of the latest release up to date.
+name: Release text
+on:
+  push:
+    branches: [main]
+    paths: [".github/release-notes.md", "docs/assembly-guide.pdf"]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          cp docs/assembly-guide.pdf "sandroid-${tag#v}-assembly-guide.pdf"
+          gh release upload "$tag" "sandroid-${tag#v}-assembly-guide.pdf" --clobber
+          gh release edit "$tag" --notes-file .github/release-notes.md

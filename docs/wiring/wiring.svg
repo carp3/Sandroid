@@ -33,7 +33,7 @@
 <rect x="40" y="380" width="160" height="120" rx="12" fill="#eef1f4" stroke="#556" stroke-width="2.5"/>
 <text x="108" y="422" font-size="19" text-anchor="middle" font-weight="700" fill="#222">Barrel jack</text>
 <text x="108" y="445" font-size="14" text-anchor="middle" font-weight="400" fill="#555">5.5 × 2.1 mm</text>
-<text x="108" y="465" font-size="14" text-anchor="middle" font-weight="600" fill="#d62828">5 V only,</text>
+<text x="108" y="465" font-size="14" text-anchor="middle" font-weight="600" fill="#d62828">5 V supply,</text>
 <text x="108" y="484" font-size="14" text-anchor="middle" font-weight="400" fill="#555">2 A or more</text>
 <circle cx="200" cy="420" r="7" fill="#fff"/>
 <circle cx="200" cy="420" r="6" fill="#fff" stroke="#d62828" stroke-width="3"/>
@@ -205,7 +205,7 @@
 <circle cx="46" cy="1154" r="4" fill="#555"/>
 <text x="62" y="1160" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Never connect 5 V to the 3V3 pin.</tspan> Check + and − with a multimeter before you connect the ESP32.</text>
 <circle cx="46" cy="1184" r="4" fill="#555"/>
-<text x="62" y="1190" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Use a 5 V supply with + in the centre.</tspan> A 12 V adapter fits the same jack and would destroy the electronics.</text>
+<text x="62" y="1190" font-size="17" text-anchor="start" font-weight="400" fill="#222">Use a 5 V supply with + in the centre.</text>
 <circle cx="46" cy="1214" r="4" fill="#555"/>
 <text x="62" y="1220" font-size="17" text-anchor="start" font-weight="400" fill="#222"><tspan font-weight="700">Unplug the power supply</tspan> before you connect the ESP32’s own USB port to a computer.</text>
 <circle cx="46" cy="1244" r="4" fill="#555"/>

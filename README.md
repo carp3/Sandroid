@@ -60,8 +60,6 @@ The simulation shows the finished grooves, the moving arms and how long the draw
 7. **Calibrate the arms.** This is needed once, before the first drawing. [The table's page guides you](docs/assembly-guide.md#24-check-the-sensors-and-calibrate-the-arms).
 8. **Add the tray, sand and ball,** and start your first drawing.
 
-> **Use a 5 V supply only.** A 12 V adapter fits the same jack, but it destroys the electronics.
-
 > **Check your sensors before the first drawing.** Slot sensors differ from maker to maker, so yours may need adjusting. Open `http://sandroid.local/test` and turn each arm once around (360°). Its sensor must change to **blocked** when the tab passes and back to **free** afterwards. If it doesn't, move the sensor in its slots until the tab passes through the middle of the fork. If your sensor has a small adjusting screw, turn that too. Don't draw until both sensors work every time, because the table uses them to find its position.
 
 ## Good to know

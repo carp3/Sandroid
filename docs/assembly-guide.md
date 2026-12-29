@@ -290,8 +290,6 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 - Plug in the 5 V supply and measure at the power board: IN + to IN − must show about 5 V, and 3.3 V to GND must show 0 V.
 - Unplug it, connect the ESP32's 5V wire, and plug the supply in again.
 
-> **5 V only, with + in the centre.** A 12 V adapter fits the same jack, but it destroys the electronics.
-
 ### 23. Connect it to your Wi-Fi
 
 ![Step 23](images/23.jpg)

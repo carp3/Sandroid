@@ -20,7 +20,7 @@ This also erases saved Wi-Fi and calibration settings. If no board appears, inst
 
 Then continue with [step 22 of the guide](https://github.com/carp3/Sandroid/blob/main/docs/assembly-guide.md#22-plug-it-in).
 
-> **Use a 5 V supply only.** 12 V destroys the electronics. **Check both sensors and calibrate the arms** before the first drawing.
+> **Check both sensors and calibrate the arms** before the first drawing.
 
 ## Update a table
 

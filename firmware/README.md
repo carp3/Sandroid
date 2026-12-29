@@ -37,7 +37,7 @@ To test the motors and sensors one by one, open `http://sandroid.local/test`, or
 If the Wi-Fi doesn't work, there is also a test over USB: connect the ESP32 and open [tools/motor-test/start.command](tools/motor-test/start.command) (Mac, needs PlatformIO and uv). It loads a test program and opens a control page at http://localhost:8765. Afterwards, load the normal firmware again with `pio run -t upload`.
 
 Power the sensors from **3.3 V**, because the ESP32 inputs can't take 5 V. Power the drivers from 5 V. Connect all grounds together.
-**Use a 5 V supply (2 A or more) with + in the centre of the plug.** A 12 V adapter fits the same 5.5 × 2.1 mm jack and would destroy the electronics.
+Use a 5 V supply (2 A or more) with + in the centre of the plug.
 The motors are 28BYJ-48 (5 V). Pins are set in [src/config.h](src/config.h) and arm sizes in [lib/sandcore/src/geometry.h](lib/sandcore/src/geometry.h).
 
 ## Install

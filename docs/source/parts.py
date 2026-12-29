@@ -1,7 +1,7 @@
 # Builds parts-list.md and parts-list.csv. Run in the docs folder: python3 source/parts.py
 import csv
 P=[("Movement",[
- ("2","Stepper motor 28BYJ-48, 5 V, with ULN2003 driver board","The 5 V version, not 12 V. Often sold together in packs of 5"),
+ ("2","Stepper motor 28BYJ-48, 5 V, with ULN2003 driver board","The 5 V version. Often sold together in packs of 5"),
  ("2","GT2 pulley, 20 teeth, 5 mm hole, for 6 mm belt","With 2 grub screws each"),
  ("1","Closed GT2 belt, 6 mm wide, 122 mm long","2 mm tooth spacing (2GT). Belt kits often have several lengths, so check that all three are in it"),
  ("1","Closed GT2 belt, 6 mm wide, 158 mm long","2 mm tooth spacing (2GT)"),
@@ -15,7 +15,7 @@ P=[("Movement",[
  ("1","ESP32 board, NodeMCU-32S style, 38 pins, 4 MB","Up to 29 mm wide and 53 mm long, with soldered pins"),
  ("2","Slot sensor with LM393 chip","Works with 3.3 V, two screw holes 15 mm apart. Makers differ, so expect to adjust them"),
  ("1","Barrel jack for a panel, 5.5 × 2.1 mm","Thread about 11 mm wide, with washer and nut"),
- ("1","Power supply 5 V, 2 A or more, 5.5 × 2.1 mm plug","**+ in the centre. Never 12 V:** it destroys the electronics"),
+ ("1","Power supply 5 V, 2 A or more, 5.5 × 2.1 mm plug","+ in the centre"),
  ("1","USB data cable for your ESP32 board","Must carry data. Many charging cables don't"),
 ]),("Power board",[
  ("1","Perfboard, 2.54 mm holes, at least 18 × 10 holes","You cut it to about 46 × 26 mm"),
