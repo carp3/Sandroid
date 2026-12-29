@@ -14,7 +14,7 @@
 |---|---|
 | **Size** | 195 mm across, 79 mm high |
 | **Drawing area** | About 164 mm across |
-| **Printed parts** | 8, in PLA+ or PETG. Only one needs a little support |
+| **Printed parts** | 8, in PLA, PLA+ or PETG. Only one needs a little support |
 | **Motors** | 2 × 28BYJ-48 with ULN2003 drivers |
 | **Movement** | Two arms on 6 ball bearings, driven by 3 GT2 belts |
 | **Electronics** | ESP32 (NodeMCU-32S style), 2 slot sensors |
@@ -54,7 +54,7 @@ The simulation shows the finished grooves, the moving arms and how long the draw
 <p align="center"><img src="docs/images/00-parts.jpg" width="480" alt="All parts of the table, pulled apart"></p>
 
 1. **Buy the parts.** The [parts list](docs/parts-list.md) has every piece, with the sizes to check before you order.
-2. **Print the parts.** Start with the small test pieces. The [guide](docs/assembly-guide.md#printed-parts) lists every file.
+2. **[Print the parts](#how-to-print).** Start with the small test pieces. The [guide](docs/assembly-guide.md#printed-parts) lists every file.
 3. **Put it together.** The [guide](docs/assembly-guide.md) shows each of the 25 steps with pictures, and the [wiring guide](docs/wiring/wire-guide.md) shows where every wire goes.
 4. **Load the firmware** with a USB cable, from [Mac, Windows or Linux](docs/assembly-guide.md#21-load-the-firmware).
 5. **Plug in the 5 V supply and connect the table to your Wi-Fi.** Join the hotspot **Sandroid** with your phone and [follow the page](docs/assembly-guide.md#23-connect-it-to-your-wi-fi).
@@ -63,6 +63,17 @@ The simulation shows the finished grooves, the moving arms and how long the draw
 8. **Add the tray, sand and ball,** and start your first drawing.
 
 > **Check your sensors before the first drawing.** Slot sensors differ from maker to maker, so yours may need adjusting. Open `http://sandroid.local/test` and turn each arm once around (360°). Its sensor must change to **blocked** when the tab passes and back to **free** afterwards. If it doesn't, move the sensor in its slots until the tab passes through the middle of the fork. If your sensor has a small adjusting screw, turn that too. Don't draw until both sensors work every time, because the table uses them to find its position.
+
+### How to print
+
+- **Material:** normal PLA or PLA+ is fine. PETG works too. You need about 300 g or less for everything.
+- **Layer height:** 0.2 or 0.3 mm is enough. You don't need fine layers.
+- **Infill:** your slicer's normal setting.
+- **Position:** print every file the way it loads. Don't turn it.
+- **Supports:** off, except for `elbow_block.stl`. It needs support **only under the tab**.
+- **Printer size:** the biggest part, the shell, is 195 × 195 × 79 mm.
+
+Print `bearing_test.stl`, `sleeves.stl` and `rail_test.stl` with the elbow block first. They show whether the fits work on your printer. All files are in [design/print](design/print).
 
 ### Watch the video
 
