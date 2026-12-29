@@ -34,7 +34,7 @@ See also the [wiring diagram](wiring.svg) and the [power board](power-board.svg)
 
 Wires 1 and 2 extend the jack's own short wires. The motor cables stay as they are.
 
-**Total wire:** red 0.8 m, black 1.3 m, orange 0.4 m, green 0.4 m, blue 0.7 m. Have some extra for mistakes.
+**Total wire:** red 0.9 m, black 1.4 m, orange 0.5 m, green 0.5 m, blue 0.8 m. Have some extra for mistakes.
 
 ## ESP32 pins
 

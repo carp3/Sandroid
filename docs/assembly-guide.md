@@ -8,6 +8,8 @@ Sandroid is a small 3D-printed table that draws in sand. Two motors under the tr
 
 ## What you need
 
+The [parts list](parts-list.md) has more details for buying, such as sizes to check, the parts of the power board and the plugs.
+
 ![All parts](images/00-parts.jpg)
 
 ### Printed parts
@@ -47,7 +49,7 @@ Sandroid is a small 3D-printed table that draws in sand. Two motors under the tr
 | 1 | Barrel jack 5.5 × 2.1 mm for a panel, with washer and nut |
 | 1 | 5 V power supply, 2 A or more, + in the centre |
 | 1 | Power board, made from perfboard (see the end of this guide) |
-|  | Wire: red 0.8 m, black 1.3 m, orange 0.4 m, green 0.4 m, blue 0.7 m |
+|  | Wire: red 0.9 m, black 1.4 m, orange 0.5 m, green 0.5 m, blue 0.8 m |
 
 ### Screws and small parts
 

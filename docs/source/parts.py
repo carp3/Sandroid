@@ -1,0 +1,60 @@
+# Builds parts-list.md and parts-list.csv. Run in the docs folder: python3 source/parts.py
+import csv
+P=[("Movement",[
+ ("2","Stepper motor 28BYJ-48, 5 V, with ULN2003 driver board","The 5 V version, not 12 V. Often sold together in packs of 5"),
+ ("2","GT2 pulley, 20 teeth, 5 mm hole, for 6 mm belt","With 2 grub screws each"),
+ ("1","Closed GT2 belt, 6 mm wide, 122 mm long","2 mm tooth spacing (2GT). Belt kits often have several lengths, so check that all three are in it"),
+ ("1","Closed GT2 belt, 6 mm wide, 158 mm long","2 mm tooth spacing (2GT)"),
+ ("1","Closed GT2 belt, 6 mm wide, 200 mm long","2 mm tooth spacing (2GT)"),
+ ("2","Ball bearing 6702ZZ, 15 × 21 × 4 mm","Central gear"),
+ ("2","Ball bearing 6705ZZ, 25 × 32 × 4 mm","Lower arm"),
+ ("2","Ball bearing 693ZZ, 3 × 8 × 4 mm","Upper arm. Must be 4 mm high"),
+ ("1","Neodymium magnet, round, 15 × 4.5 mm","Not higher than 4.5 mm"),
+ ("1","Steel ball, 8 mm","Chrome steel (100Cr6, AISI 52100). Stainless steel 304 is hardly magnetic"),
+]),("Electronics",[
+ ("1","ESP32 board, NodeMCU-32S style, 38 pins, 4 MB","Up to 29 mm wide and 53 mm long, with soldered pins"),
+ ("2","Slot sensor with LM393 chip","Works with 3.3 V, two screw holes 15 mm apart. Makers differ, so expect to adjust them"),
+ ("1","Barrel jack for a panel, 5.5 × 2.1 mm","Thread about 11 mm wide, with washer and nut"),
+ ("1","Power supply 5 V, 2 A or more, 5.5 × 2.1 mm plug","**+ in the centre. Never 12 V:** it destroys the electronics"),
+ ("1","USB data cable for your ESP32 board","Must carry data. Many charging cables don't"),
+]),("Power board",[
+ ("1","Perfboard, 2.54 mm holes, at least 18 × 10 holes","You cut it to about 46 × 26 mm"),
+ ("5","Screw terminal, 2-way, 5.08 mm spacing","2 for 5 V, 3 for ground"),
+ ("1","Screw terminal, 3-way, 5.08 mm spacing","For 3.3 V"),
+ ("1","Capacitor 470 µF, 10 V or more","Up to 8 mm wide. Optional, but useful"),
+ ("1","Bare or tinned copper wire, about 0.8 mm, short piece","For the lines on the solder side"),
+ ("1","Insulating pad or tape","Covers the solder side"),
+]),("Wire and plugs",[
+ ("0.4 m","Wire 0.5 mm² or thicker, red and black","Wires 1 and 2, from the jack"),
+ ("0.8 m","Wire 0.34 mm² (22 AWG), red","5 V"),
+ ("1.2 m","Wire 0.34 mm² (22 AWG), black","Ground, also for the sensors"),
+ ("0.5 m","Wire 0.25 mm² (24 AWG), orange","3.3 V"),
+ ("0.5 m","Wire 0.25 mm² (24 AWG), green","Sensor signals"),
+ ("0.8 m","Wire 0.25 mm² (24 AWG), blue","Motor signals"),
+ ("31","Female Dupont contact","Take some spares"),
+ ("12","Dupont housing","3 × 1-pin, 3 × 2-pin, 2 × 3-pin, 4 × 4-pin"),
+ ("2","Heat-shrink tube, short piece","For the two wires on the jack"),
+]),("Screws and small parts",[
+ ("4","M3×8 screw","Sensors"),
+ ("4","M3×10 screw","Motors"),
+ ("1","M3×16 screw","Elbow. The head must fit into a 7.6 mm hole"),
+ ("2","M3×25 screw, button head (ISO 7380)","Small belt. The head must not be higher than 1.7 mm, or it hits a motor pulley"),
+ ("12","M3 nut, 5.5 mm wide (DIN 934)","4 sensors, 4 motors, 4 elbow"),
+ ("4","M3 washer, 9 mm wide (DIN 9021)","Motors"),
+ ("2","M3 washer, 7 mm wide or less (DIN 125)","Elbow. 9 mm washers don't fit there"),
+ ("6","Cable tie, 100 × 2.5 mm","2 for the drivers, 4 for the wires"),
+]),("Sand and filament",[
+ ("130 g","Fine dry sand, 0.1 to 0.3 mm","Chinchilla sand or quartz sand. Coarser sand gives rough lines. Rinse it, dry it completely and don't breathe in the dust"),
+ ("300 g","PLA+ or PETG filament","For all parts and test pieces. Less with low infill"),
+]),("Use if you have it",[
+ ("1","Thin, smooth plastic sheet, 0.2 to 0.3 mm, cut to a 188 mm circle","Under the sand. The ball rolls more smoothly"),
+ ("a drop","Nail varnish","Keeps the elbow nut from coming loose"),
+ ("a little","Sticky tape and glue","If the tray turns, or the magnet is loose in its pocket"),
+])]
+T=["Screwdriver for the M3 screws","Hex keys for the elbow screws and the grub screws","Slim 5.5 mm nut driver, or thin pliers","Soldering iron and solder","Crimping tool for Dupont contacts. Or buy ready-made female Dupont wires and shorten them","Multimeter","Scissors or side cutter"]
+o=["# Parts to buy","","Everything you need for one table, apart from the [printed parts](assembly-guide.md#printed-parts). For a spreadsheet, use [parts-list.csv](parts-list.csv).","","**Before you order:** most small parts are only sold in packs, so check what you already have. Compare the sizes too, because the printed parts are made to fit them."]
+for h,L in P: o+=["",f"## {h}","","| Pieces | Part | Check when buying |","|---|---|---|"]+[f"| {a} | {b} | {c} |" for a,b,c in L]
+o+=["","## Tools",""]+[f"- {t}" for t in T]+["","The [wiring guide](wiring/wire-guide.md) shows how long to cut each wire, and the [power board plan](wiring/power-board.svg) shows where its parts go.",""]
+open('parts-list.md','w').write('\n'.join(o))
+with open('parts-list.csv','w',newline='',encoding='utf-8-sig') as f:
+    w=csv.writer(f); w.writerow(["Group","Pieces","Part","Check when buying"]); [w.writerow([h,a,b,c.replace('**','')]) for h,L in P for a,b,c in L]; [w.writerow(["Tools","1",t,""]) for t in T]
