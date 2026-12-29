@@ -83,7 +83,11 @@ To change the design, open `design/table.sc` in SolidCraft, or `design/table-mov
 
 ## License and credits
 
-The firmware is [MIT](firmware/LICENSE).
+- **3D design and guides:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may print, change and share them with credit and under the same license, but not sell them.
+- **Firmware:** [MIT](firmware/LICENSE)
+- **Rendered pictures and video:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+The details are in [LICENSE.md](LICENSE.md). This project also uses work by others:
 
 - Motor and driver models in the pictures and video: mgesteiro, FreeCAD-models, CC BY-SA 4.0 (recoloured)
 - NodeMCU-32S model in the pictures and video: jason9075, esp32-overview, MIT License

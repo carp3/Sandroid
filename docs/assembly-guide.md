@@ -358,5 +358,6 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 
 ## Credits
 
+- Sandroid 3D design and the text of this guide: carp3, CC BY-NC-SA 4.0. Rendered pictures: CC BY-SA 4.0. Firmware: MIT License
 - 28BYJ-48 motor and ULN2003 driver models in the pictures: mgesteiro, FreeCAD-models, CC BY-SA 4.0 (recoloured)
 - NodeMCU-32S model in the pictures: jason9075, esp32-overview, MIT License
