@@ -271,9 +271,20 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 ![Step 21](images/21.jpg)
 
 - **Leave the 5 V supply unplugged.** Connect the ESP32's own USB port to your computer, with a cable that carries data.
-- **The easy way,** on Mac, Windows or Linux: download the `install.bin` file from [github.com/carp3/Sandroid/releases](https://github.com/carp3/Sandroid/releases/latest) and open [espressif.github.io/esptool-js](https://espressif.github.io/esptool-js/) in Chrome or Edge. Click **Connect** under Program and choose your board. Set **Flash Address** to `0x0`, choose the file and click **Program**.
-- **Or build it yourself:** install PlatformIO once, download the [project](https://github.com/carp3/Sandroid), open a terminal in its `firmware` folder and run the command from the table. It's done when you see **SUCCESS**.
-- Unplug the USB cable.
+- Then choose one of the two options below. **Option 1 runs in your browser, and you don't install anything.**
+- When it's finished, unplug the USB cable.
+
+#### Option 1: install it from your browser (easiest)
+
+1. Download the file ending in `install.bin` from the [latest release](https://github.com/carp3/Sandroid/releases/latest).
+2. Open the web installer [espressif.github.io/esptool-js](https://espressif.github.io/esptool-js/) in **Chrome or Edge**. It works on Mac, Windows and Linux.
+3. Click **Connect** under Program and choose your board.
+4. Set **Flash Address** to `0x0` and choose the file you downloaded.
+5. Click **Program** and wait until it's finished.
+
+#### Option 2: build it yourself with PlatformIO
+
+Install PlatformIO once, download the [project](https://github.com/carp3/Sandroid), open a terminal in its `firmware` folder and run the command for your computer. It's done when you see **SUCCESS**.
 
 | Computer | Install PlatformIO | Load the firmware | Good to know |
 |---|---|---|---|

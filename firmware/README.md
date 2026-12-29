@@ -42,9 +42,9 @@ The motors are 28BYJ-48 (5 V). Pins are set in [src/config.h](src/config.h) and 
 
 ## Install
 
-**The easy way, without a terminal:** download the `install.bin` file from the [latest release](https://github.com/carp3/Sandroid/releases/latest) and follow the steps there. You need Chrome or Edge.
+**From your browser (easiest, nothing to install):** download the file ending in `install.bin` from the [latest release](https://github.com/carp3/Sandroid/releases/latest), then load it with the [web installer](https://espressif.github.io/esptool-js/) in Chrome or Edge. The [guide](../docs/assembly-guide.md#21-load-the-firmware) shows every click.
 
-**Or build it yourself:**
+**Or build it yourself with PlatformIO:**
 
 1. Unplug the 5 V supply and connect the ESP32's own USB port to your computer, with a cable that carries data.
 2. Install [PlatformIO](https://platformio.org/install/cli) once.

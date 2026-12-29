@@ -56,7 +56,7 @@ The simulation shows the finished grooves, the moving arms and how long the draw
 1. **Buy the parts.** The [parts list](docs/parts-list.md) has every piece, with the sizes to check before you order.
 2. **[Print the parts](#how-to-print).** Start with the small test pieces. The [guide](docs/assembly-guide.md#printed-parts) lists every file.
 3. **Put it together.** The [guide](docs/assembly-guide.md) shows each of the 25 steps with pictures, and the [wiring guide](docs/wiring/wire-guide.md) shows where every wire goes.
-4. **Load the firmware** with a USB cable, from [Mac, Windows or Linux](docs/assembly-guide.md#21-load-the-firmware).
+4. **[Load the firmware](docs/assembly-guide.md#21-load-the-firmware)** with a USB cable. The easiest way is from your browser (Chrome or Edge), with nothing to install.
 5. **Plug in the 5 V supply and connect the table to your Wi-Fi.** Join the hotspot **Sandroid** with your phone and [follow the page](docs/assembly-guide.md#23-connect-it-to-your-wi-fi).
 6. **Check and adjust both sensors,** as described below.
 7. **Calibrate the arms.** This is needed once, before the first drawing. [The table's page guides you](docs/assembly-guide.md#24-check-the-sensors-and-calibrate-the-arms).
