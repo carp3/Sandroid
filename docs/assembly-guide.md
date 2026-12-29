@@ -97,7 +97,7 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 ![Step 4](images/04b.jpg)
 
 - Hold each sensor against its plate, with the fork towards the centre.
-- Use two M3×8 screws and two nuts for each sensor. Tighten them lightly: you may need to move the sensors later.
+- Use two M3×8 screws and two nuts for each sensor. Tighten them lightly: sensors differ from maker to maker, so you'll check and adjust them in step 24.
 
 ### 5. Fit a pulley on each motor
 
@@ -298,12 +298,14 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 - Choose your home Wi-Fi (2.4 GHz), enter the password and tap **Continue**. Copy the address, then tap **Connect now**.
 - Wait half a minute, check that your phone is on your home Wi-Fi again, and open `http://sandroid.local`.
 
-### 24. Calibrate the arms
+### 24. Check the sensors and calibrate the arms
 
 ![Step 24](images/24a.jpg)
 ![Step 24](images/24b.jpg)
 
-- **This step is needed once.** Without it, drawings are bent and off centre. The tray must still be off.
+- **Check both sensors first.** They differ from maker to maker, so yours may need adjusting. Open `http://sandroid.local/test` and turn each arm once around (360°). Its sensor must change to **blocked** when the tab passes and back to **free** afterwards.
+- If it doesn't, move the sensor in its slots until the tab passes through the middle of the fork. If your sensor has a small adjusting screw, turn that too. Then tighten the sensor screws.
+- **Then calibrate. This is needed once.** Without it, drawings are bent and off centre. The tray must still be off.
 - Tap **Calibrate the arms** on the table's page and turn the table until the USB port faces you.
 - Check that both arms turn the right way. If one doesn't, tap **Wrong way**.
 - Point the lower arm, then the upper arm, at the pillar next to the USB port. Then check that the magnet stops exactly above the centre.
@@ -323,7 +325,7 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 | Problem | What to do |
 |---|---|
 | An arm turns the wrong way | Tap **Calibrate the arms** under Motors and calibration, then **Wrong way** for that arm. |
-| A sensor never sees its tab | Check that the tab passes through the middle of the fork. Move the sensor in its slots, or stick aluminium foil flat on the tab. The foil must not stick out. |
+| A sensor never sees its tab | Check that the tab passes through the middle of the fork. Move the sensor in its slots, turn its small adjusting screw if it has one, or stick aluminium foil flat on the tab. The foil must not stick out. |
 | A motor hums but doesn't turn | Loosen the belt a little and turn the gear by hand. If it moves easily, lower the motor speed. |
 | The tray turns in the shell | Hold it still with a small piece of sticky tape at the edge. |
 | The table doesn't open at sandroid.local | Look for it in the device list of your router and open its IP address. To set up the Wi-Fi again, hold the BOOT button on the ESP32 for 5 seconds while the table is running. |

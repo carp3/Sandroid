@@ -21,25 +21,47 @@
 | **Power** | 5 V, 2 A or more |
 | **Tools** | Screwdriver, hex keys, soldering iron, multimeter |
 
-## What it can do
+## The software
 
-- **Draw your own designs.** Upload `.thr` and `.svg` files, or draw in the [built-in editor](firmware/editor/README.md) and watch a simulation first.
-- **Set itself up.** It opens its own hotspot on the first start and helps you connect it to your Wi-Fi.
-- **Find its home position** with two sensors, clear the sand, pause and show the progress live.
-- **Update over Wi-Fi.** If an update fails, it goes back to the old version.
+Everything runs on the table itself, in the browser of your phone or computer.
+
+### Design your own patterns
+
+Draw freely, combine shapes and patterns, add text, or import SVG files and pictures. The editor shows the width of the grooves, and lines that are too close together turn orange.
+
+![The editor: a flower with nine shrinking copies, with tools on the left and settings on the right](docs/images/editor.jpg)
+
+### See it before it's drawn
+
+The simulation shows the finished grooves, the moving arms and how long the drawing takes on the real table. Then tap **Draw in sand**.
+
+![The simulation: the ball and both arms draw the flower in sand](docs/images/simulation.jpg)
+
+### Everything else on your phone
+
+![Four phone screens: live drawing, Wi-Fi setup, calibration, and the motor and sensor test](docs/images/phone-pages.jpg)
+
+- **Watch it draw** live, pause it or change the speed. You can also upload `.thr` and `.svg` files.
+- **Easy Wi-Fi setup:** the table opens its own hotspot on the first start.
+- **Guided calibration** shows you each step with a picture.
+- **Motor and sensor test** runs each motor on its own and shows both sensors live.
+- **Updates over Wi-Fi:** if an update fails, the table goes back to the old version.
 
 ## Build your own
 
-![All parts of the table, pulled apart](docs/images/00-parts.jpg)
+<p align="center"><img src="docs/images/00-parts.jpg" width="480" alt="All parts of the table, pulled apart"></p>
 
 1. **Print the parts.** Start with the small test pieces. The [guide](docs/assembly-guide.md#printed-parts) lists every file.
 2. **Put it together.** The [guide](docs/assembly-guide.md) shows each of the 25 steps with pictures, and the [wiring guide](docs/wiring/wire-guide.md) shows where every wire goes.
 3. **Load the firmware** with a USB cable, from [Mac, Windows or Linux](docs/assembly-guide.md#21-load-the-firmware).
 4. **Plug in the 5 V supply and connect the table to your Wi-Fi.** Join the hotspot **Sandroid** with your phone and [follow the page](docs/assembly-guide.md#23-connect-it-to-your-wi-fi).
-5. **Calibrate the arms.** This is needed once, before the first drawing. [The table's page guides you](docs/assembly-guide.md#24-calibrate-the-arms).
-6. **Add the tray, sand and ball,** and start your first drawing.
+5. **Check and adjust both sensors,** as described below.
+6. **Calibrate the arms.** This is needed once, before the first drawing. [The table's page guides you](docs/assembly-guide.md#24-check-the-sensors-and-calibrate-the-arms).
+7. **Add the tray, sand and ball,** and start your first drawing.
 
 > **Use a 5 V supply only.** A 12 V adapter fits the same jack, but it destroys the electronics.
+
+> **Check your sensors before the first drawing.** Slot sensors differ from maker to maker, so yours may need adjusting. Open `http://sandroid.local/test` and turn each arm once around (360°). Its sensor must change to **blocked** when the tab passes and back to **free** afterwards. If it doesn't, move the sensor in its slots until the tab passes through the middle of the fork. If your sensor has a small adjusting screw, turn that too. Don't draw until both sensors work every time, because the table uses them to find its position.
 
 ## Good to know
 
