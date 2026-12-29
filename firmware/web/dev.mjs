@@ -6,10 +6,10 @@ import { bundle, bundleEditor } from './build.mjs'
 import { decode, encode, samples, simplify } from './src/convert.js'
 import { walk } from './src/geometry.js'
 
-let setup = !!process.env.SETUP, offUntil = 0, booted = Date.now(), slot = 'A', version = '0.1.0'
+let setup = !!process.env.SETUP, offUntil = 0, booted = Date.now(), slot = 'A', version = '1.0.0'
 const FAST = 40                                  // draws this many times faster than the real table
 const files = new Map(process.env.EMPTY || setup ? [] : Object.entries(samples).map(([n, f]) => [n, Buffer.from(encode(simplify(f())))]))
-const settings = { speed: 10, clearFirst: false, stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, light: true, calibrated: !!process.env.CALIBRATED }
+const settings = { speed: 10, clearFirst: false, stepRate: 200, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, light: true, calibrated: !!process.env.CALIBRATED }
 const idle = () => ({ state: 'idle', x: at.x, y: at.y, progress: 0, point: 0, seconds: 0, pattern: '' })
 let at = { x: .4, y: .5 }, homed = false, job = null, paused = false, wifi = { state: 'idle', error: '', host: 'sandroid', ip: '' }
 
@@ -101,7 +101,7 @@ createServer(async (req, res) => {
       return json(settings)
     case 'POST /api/settings/reset-motors':
       job = null
-      Object.assign(settings, { stepRate: 600, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, calibrated: false })
+      Object.assign(settings, { stepRate: 200, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, calibrated: false })
       return json(settings)
     case 'GET /api/patterns': return json({ used: 16384 + [...files.values()].reduce((a, f) => a + f.length, 0), total: 1441792, items: [...files].map(([n, f]) => ({ name: n, points: f.readUInt32LE(4), length: f.readUInt32LE(8), size: f.length })) })
     case 'POST /api/draw': spins.forEach(m => halt(m, 'stopped')); draw(form.name); paused = false; return json({})

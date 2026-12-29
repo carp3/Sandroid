@@ -7,7 +7,7 @@ struct Settings {
   float speed = 10;          // mm/s
   bool clearFirst = false;   // wipe the sand before each pattern
   // motors
-  float stepRate = 600;      // fastest half steps per second
+  float stepRate = 200;      // fastest half steps per second. Tested on the original table
   bool reverse1 = false, reverse2 = false;
   float offset1 = 0, offset2 = 0;       // degrees, corrects the home position
   float backlash1 = 0, backlash2 = 0;   // degrees

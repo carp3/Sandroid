@@ -42,6 +42,10 @@ The motors are 28BYJ-48 (5 V). Pins are set in [src/config.h](src/config.h) and 
 
 ## Install
 
+**The easy way, without a terminal:** download the `install.bin` file from the [latest release](https://github.com/carp3/Sandroid/releases/latest) and follow the steps there. You need Chrome or Edge.
+
+**Or build it yourself:**
+
 1. Unplug the 5 V supply and connect the ESP32's own USB port to your computer, with a cable that carries data.
 2. Install [PlatformIO](https://platformio.org/install/cli) once.
 3. Download this project, open a terminal in this `firmware` folder and load the firmware. It's done when you see **SUCCESS**.
@@ -74,7 +78,7 @@ The blue LED blinks slowly while the hotspot is open, flashes briefly while the 
 
 ## Updates
 
-Build with `pio run`, then choose `.pio/build/esp32/firmware.bin` under **Firmware update** on the web page.
+Download the `update.bin` file from the [latest release](https://github.com/carp3/Sandroid/releases/latest), or build it with `pio run` (`.pio/build/esp32/firmware.bin`). Then choose it under **Firmware update** on the web page.
 The new version goes to the unused slot. The table only switches when the file is complete, and goes back to the old version if the new one crashes in its first 20 seconds.
 
 ## Security

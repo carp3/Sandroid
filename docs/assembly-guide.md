@@ -271,8 +271,8 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 ![Step 21](images/21.jpg)
 
 - **Leave the 5 V supply unplugged.** Connect the ESP32's own USB port to your computer, with a cable that carries data.
-- Install PlatformIO once, with the command for your computer.
-- Download the project from [github.com/carp3/Sandroid](https://github.com/carp3/Sandroid), open a terminal in its `firmware` folder and run the second command. The first time takes a few minutes. It's done when you see **SUCCESS**.
+- **The easy way,** on Mac, Windows or Linux: download the `install.bin` file from [github.com/carp3/Sandroid/releases](https://github.com/carp3/Sandroid/releases/latest) and open [espressif.github.io/esptool-js](https://espressif.github.io/esptool-js/) in Chrome or Edge. Click **Connect** under Program and choose your board. Set **Flash Address** to `0x0`, choose the file and click **Program**.
+- **Or build it yourself:** install PlatformIO once, download the [project](https://github.com/carp3/Sandroid), open a terminal in its `firmware` folder and run the command from the table. It's done when you see **SUCCESS**.
 - Unplug the USB cable.
 
 | Computer | Install PlatformIO | Load the firmware | Good to know |
@@ -281,7 +281,7 @@ Screwdriver, hex keys for the elbow screws and the grub screws, slim 5.5 mm nut 
 | Windows | `py -m pip install platformio` | `py -m platformio run -t upload` | Needs [Python](https://www.python.org/downloads/). If no COM port appears, install the driver for your board's USB chip (CP210x or CH340). |
 | Linux | `pipx install platformio` | `pio run -t upload` | If the port is refused, run `sudo usermod -aG dialout $USER`, then log out and in again. |
 
-**Without a terminal, on any system:** install [VS Code](https://code.visualstudio.com) with the PlatformIO extension, open the `firmware` folder and click Upload (the arrow at the bottom). **Stuck at “Connecting…”?** Hold the BOOT button on the ESP32 until the upload starts.
+**No board or port?** Install the driver for its USB chip (CP210x or CH340). **Stuck at “Connecting…”?** Hold the BOOT button on the ESP32 until the upload starts.
 
 ### 22. Plug it in
 

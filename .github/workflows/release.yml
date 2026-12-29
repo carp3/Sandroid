@@ -1,0 +1,37 @@
+# Builds the firmware and publishes a release when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+# The tag must match FIRMWARE_VERSION in firmware/platformio.ini.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install platformio
+      - name: Check the version and run the tests
+        working-directory: firmware
+        run: |
+          grep -F "FIRMWARE_VERSION=\\\"${GITHUB_REF_NAME#v}\\\"" platformio.ini
+          pio test -e native
+          npm --prefix web ci
+          npm --prefix web test
+      - name: Build the firmware
+        working-directory: firmware
+        run: pio run -e esp32
+      - name: Pack the files
+        run: bash firmware/scripts/pack_release.sh "${GITHUB_REF_NAME#v}" release
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Sandroid ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md

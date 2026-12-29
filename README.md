@@ -6,7 +6,7 @@
 |:---:|:---:|
 | ![Photo of the finished table: a steel ball draws a star in pale sand](docs/images/sandroid.jpg) | ![3D rendering of the open table: two arms, belts, motors and wiring](design/renders/inside.jpg) |
 
-**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Parts to buy](docs/parts-list.md)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
+**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Parts to buy](docs/parts-list.md)** · **[Download](https://github.com/carp3/Sandroid/releases/latest)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
 
 ## At a glance
 
