@@ -1,4 +1,6 @@
-The first release of Sandroid, a small 3D-printed table that draws in sand.
+Sandroid is a small 3D-printed table that draws in sand.
+
+**New in 1.0.1:** clearer power supply notes in the assembly guide, parts list and wiring diagram. The print files are the same as in 1.0.0, and the firmware works the same. If your table already runs 1.0.0, you don't need to update.
 
 | File | What it's for |
 |---|---|

@@ -6,7 +6,7 @@ import { bundle, bundleEditor } from './build.mjs'
 import { decode, encode, samples, simplify } from './src/convert.js'
 import { walk } from './src/geometry.js'
 
-let setup = !!process.env.SETUP, offUntil = 0, booted = Date.now(), slot = 'A', version = '1.0.0'
+let setup = !!process.env.SETUP, offUntil = 0, booted = Date.now(), slot = 'A', version = '1.0.1'
 const FAST = 40                                  // draws this many times faster than the real table
 const files = new Map(process.env.EMPTY || setup ? [] : Object.entries(samples).map(([n, f]) => [n, Buffer.from(encode(simplify(f())))]))
 const settings = { speed: 10, clearFirst: false, stepRate: 200, reverse1: false, reverse2: false, offset1: 0, offset2: 0, backlash1: 0, backlash2: 0, light: true, calibrated: !!process.env.CALIBRATED }
