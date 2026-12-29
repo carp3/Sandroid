@@ -6,7 +6,7 @@
 |:---:|:---:|
 | ![Photo of the finished table: a steel ball draws a star in pale sand](docs/images/sandroid.jpg) | ![3D rendering of the open table: two arms, belts, motors and wiring](design/renders/inside.jpg) |
 
-**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Video](https://www.youtube.com/watch?v=zg--4g_q53Q)** · **[Parts to buy](docs/parts-list.md)** · **[Download](https://github.com/carp3/Sandroid/releases/latest)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
+**[Assembly guide](docs/assembly-guide.md)** ([PDF](docs/assembly-guide.pdf)) · **[Video](https://www.youtube.com/watch?v=zg--4g_q53Q)** · **[Try the editor](https://pedram.online/sand/)** · **[Parts to buy](docs/parts-list.md)** · **[Download](https://github.com/carp3/Sandroid/releases/latest)** · **[STL files](design/print)** · **[Firmware](firmware/README.md)**
 
 ## At a glance
 
@@ -28,6 +28,8 @@ Everything runs on the table itself, in the browser of your phone or computer.
 ### Design your own patterns
 
 Draw freely, combine shapes and patterns, add text, or import SVG files and pictures. The editor shows the width of the grooves, and lines that are too close together turn orange.
+
+**[Try the editor in your browser](https://pedram.online/sand/).** You don't need a table for it. Download your design as a `.thr` file and upload it to the table later.
 
 ![The editor: a flower with nine shrinking copies, with tools on the left and settings on the right](docs/images/editor.jpg)
 

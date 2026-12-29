@@ -6,7 +6,7 @@ There are two copies, built from the same source:
 
 | Copy | Where | Difference |
 |---|---|---|
-| Your website | `dist/index.html`, made by `npm run build` here | Download the `.thr` file and upload it to the table |
+| Website | [pedram.online/sand](https://pedram.online/sand/), from `dist/index.html`, made by `npm run build` here | Download the `.thr` file and upload it to the table |
 | The table | `http://sandroid.local/editor`, part of the firmware | Also has **Save to table** and **Draw in sand** |
 
 **Save to table** keeps the design in the table's list under a name you choose. **Draw in sand** saves the design on the table as “From editor” (replacing the last one), starts drawing and opens the table's page.
